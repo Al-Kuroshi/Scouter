@@ -1,0 +1,713 @@
+{
+  "name": "pathpoint-general-liability",
+  "description": "Pathpoint demo: start a General Liability submission and fill it to the review page. Submit is held back unless --allow-submit. Built from the 2026-09-24 manual run.",
+  "credentials": {
+    "file": "credentials.json",
+    "key": "pathpoint"
+  },
+  "truth_root": "canonical_answers",
+  "timezone_from_state": true,
+  "default_answer": "No",
+  "steps": [
+    {
+      "do": "goto",
+      "url": "https://demo.pathpoint.dev/login"
+    },
+    {
+      "do": "fill_secret",
+      "question": "^email$",
+      "key": "username"
+    },
+    {
+      "do": "fill_secret",
+      "question": "^password$",
+      "key": "password"
+    },
+    {
+      "do": "click",
+      "action": "^sign in$"
+    },
+    {
+      "do": "wait",
+      "url_not": "/login",
+      "timeout": 30
+    },
+    {
+      "do": "click",
+      "action": "^got it$",
+      "optional": true
+    },
+    {
+      "do": "click",
+      "action": "^start submission$",
+      "id": "start_submission"
+    },
+    {
+      "do": "wait",
+      "heading": "start with the basics",
+      "timeout": 30,
+      "id": "start_wait"
+    },
+    {
+      "do": "click",
+      "action": "^no thanks$",
+      "optional": true,
+      "id": "no_thanks"
+    },
+    {
+      "do": "flow_loop",
+      "until_url": "/edit/",
+      "advance": "^(enter|next|start submission)$",
+      "wait_while": "analyzing|hold tight|processing",
+      "timeout": 300,
+      "id": "start_flow"
+    },
+    {
+      "do": "form_loop",
+      "next": "^next$",
+      "until_url": "/edit/review",
+      "max_pages": 8,
+      "fallback": "^review$"
+    },
+    {
+      "do": "click",
+      "action": "^review$",
+      "optional": true
+    },
+    {
+      "do": "wait",
+      "url": "/edit/review",
+      "timeout": 30
+    },
+    {
+      "do": "check_no_warnings"
+    },
+    {
+      "do": "click",
+      "action": "^submit$",
+      "final": true
+    },
+    {
+      "do": "wait",
+      "heading": "quoted|declined|referred|not eligible",
+      "timeout": 600,
+      "reload_every": 30
+    },
+    {
+      "do": "extract_quote"
+    }
+  ],
+  "rules": [
+    {
+      "match": "— apt|^apt, unit",
+      "skip": true
+    },
+    {
+      "match": "— city$|^city$",
+      "value": "city"
+    },
+    {
+      "match": "— zip( code)?$|^zip code$",
+      "value": "zip_code"
+    },
+    {
+      "match": "— (state|[a-z]{2})$|^state$",
+      "value": "state"
+    },
+    {
+      "match": "— street address$|^address$|^primary mailing address$",
+      "value": "address_line",
+      "context": [
+        "city",
+        "state",
+        "zip_code"
+      ]
+    },
+    {
+      "match": "name of the company or business you want to insure",
+      "value": "business_name"
+    },
+    {
+      "match": "primary business or location address(\\?.*)?$",
+      "value": "address_line",
+      "context": [
+        "city",
+        "state",
+        "zip_code"
+      ]
+    },
+    {
+      "match": "^county",
+      "skip": true
+    },
+    {
+      "match": "^building name$",
+      "skip": true
+    },
+    {
+      "match": "general liability options",
+      "value": "GL_VERTICALS[business_category]"
+    },
+    {
+      "match": "choose your needed coverage",
+      "value": "'General Liability'"
+    },
+    {
+      "match": "what type of .* is your applicant",
+      "skip": true
+    },
+    {
+      "match": "^named insured$",
+      "value": "business_name"
+    },
+    {
+      "match": "insured dba",
+      "value": "dba_names[0] if dba_names else None"
+    },
+    {
+      "match": "insured entity type",
+      "value": "ENTITY_TYPES.get(corporation_type, 'Other')"
+    },
+    {
+      "match": "describe the applicant's business operations",
+      "value": "description_of_operations"
+    },
+    {
+      "match": "year .* business founded",
+      "value": "str(business_start_year)"
+    },
+    {
+      "match": "website or online business listing",
+      "value": "yesno(bool(business_website))"
+    },
+    {
+      "match": "provide the applicant's website",
+      "value": "business_website"
+    },
+    {
+      "match": "in what states does the applicant have operations",
+      "value": "STATE_NAMES.get(state, state)"
+    },
+    {
+      "match": "projected annual revenue",
+      "value": "annual_revenue"
+    },
+    {
+      "match": "total number of active owners",
+      "value": "active_owners"
+    },
+    {
+      "match": "number of full time employees",
+      "value": "total_full_time"
+    },
+    {
+      "match": "number of part time employees",
+      "value": "total_part_time"
+    },
+    {
+      "match": "licensed for all work performed",
+      "value": "yesno(licensed_for_all_work)"
+    },
+    {
+      "match": "^employee payroll$",
+      "value": "total_payroll"
+    },
+    {
+      "match": "hire subcontractors",
+      "value": "yesno(uses_subcontractors)"
+    },
+    {
+      "match": "at least three \\(3\\) years of experience",
+      "value": "yesno(owner_years_experience >= 3)"
+    },
+    {
+      "match": "maximum number of stories .* exterior work",
+      "value": "max_exterior_stories"
+    },
+    {
+      "match": "commercial work only",
+      "value": "yesno(commercial_work_only)"
+    },
+    {
+      "match": "portion of overall work that is residential",
+      "value": "residential_work_pct"
+    },
+    {
+      "match": "new residential construction",
+      "value": "yesno(new_residential_construction)"
+    },
+    {
+      "match": "any industrial work",
+      "value": "yesno(industrial_work)"
+    },
+    {
+      "match": "lease out any mobile equipment",
+      "value": "yesno(leases_mobile_equipment)"
+    },
+    {
+      "match": "operate any mobile equipment on streets",
+      "value": "yesno(mobile_equipment_on_roads)"
+    },
+    {
+      "match": "real estate development property",
+      "value": "yesno(owns_development_property)"
+    },
+    {
+      "match": "fireproofing work",
+      "value": "yesno(fireproofing_work)"
+    },
+    {
+      "match": "installation of machinery or equipment",
+      "value": "yesno(machinery_installation)"
+    },
+    {
+      "match": "any structural work",
+      "value": "yesno(structural_work)"
+    },
+    {
+      "match": "wiring work within machinery",
+      "value": "yesno(machinery_wiring)"
+    },
+    {
+      "match": "farms or agricultural premises",
+      "value": "yesno(farm_work)"
+    },
+    {
+      "match": "streets, roads, bridges, overpasses",
+      "value": "yesno(road_or_bridge_work)"
+    },
+    {
+      "match": "conversion of a building to townhomes",
+      "value": "yesno(condo_conversion_work)"
+    },
+    {
+      "match": "landfills or land that was previously",
+      "value": "yesno(contaminated_land_work)"
+    },
+    {
+      "match": "high hazard exposures such as medical facilities",
+      "value": "yesno(high_hazard_exposures)"
+    },
+    {
+      "match": "general liability losses",
+      "value": "yesno(gl_claims_5yr_count > 0)"
+    },
+    {
+      "match": "prior coverage canceled",
+      "value": "yesno(prior_coverage_canceled)"
+    },
+    {
+      "match": "operate any other businesses",
+      "value": "yesno(operates_other_businesses)"
+    },
+    {
+      "match": "more than 12 months with no prior insurance",
+      "value": "yesno(coverage_gap_over_12_months)"
+    },
+    {
+      "match": "declared bankruptcy",
+      "value": "yesno(declared_bankruptcy_5yr)"
+    },
+    {
+      "match": "renovations taking place|unrepaired property damage",
+      "value": "yesno(renovations_or_unrepaired_damage)"
+    },
+    {
+      "match": "separate liquor liability policy",
+      "value": "yesno(has_liquor_liability_policy)"
+    },
+    {
+      "match": "more than 50% of the establishment's receipts from liquor",
+      "value": "yesno(alcohol_sale_pct > 50)"
+    },
+    {
+      "match": "hold harmless agreement",
+      "value": "yesno(hold_harmless_for_security)"
+    },
+    {
+      "match": "armed guards|bouncers",
+      "value": "yesno(employs_bouncers_or_security)"
+    },
+    {
+      "match": "average age of clientele under 25",
+      "value": "yesno(clientele_under_25)"
+    },
+    {
+      "match": "cooking equipment without ul300",
+      "value": "yesno(unprotected_cooking_equipment)"
+    },
+    {
+      "match": "guns or firearms",
+      "value": "yesno(firearms_on_premises)"
+    },
+    {
+      "match": "nightclub",
+      "value": "yesno(operates_as_nightclub_or_adult_venue)"
+    },
+    {
+      "match": "amusement devices",
+      "value": "yesno(amusement_devices_on_premises)"
+    },
+    {
+      "match": "patron participation",
+      "value": "yesno(patron_participation_contests)"
+    },
+    {
+      "match": "after the state mandated closing",
+      "value": "yesno(open_after_mandated_closing)"
+    },
+    {
+      "match": "open after 2 a\\.?m",
+      "value": "yesno(operations_after_2am)"
+    },
+    {
+      "match": "begin service after 6",
+      "value": "yesno(service_begins_after_6pm)"
+    },
+    {
+      "match": "special events",
+      "value": "yesno(hosts_special_events)"
+    },
+    {
+      "match": "raw food",
+      "value": "yesno(raw_food_over_half_receipts)"
+    },
+    {
+      "match": "aluminum wiring|knob and tube",
+      "value": "yesno(electrical_hazards_present)"
+    },
+    {
+      "match": "liquor liability limits in place equal to or greater",
+      "value": "yesno(liquor_limits_at_least_gl)"
+    },
+    {
+      "match": "exclude or sub-limit coverage related to assault",
+      "value": "yesno(liquor_excludes_assault_battery)"
+    },
+    {
+      "match": "bbq pits and smokers greater than a 100 ?ft",
+      "value": "yesno(bbq_over_100ft_from_premises)"
+    },
+    {
+      "match": "following true about bbq pits or smokers",
+      "value": "yesno(bbq_hazards)"
+    },
+    {
+      "match": "more than 25% of receipts from hookah",
+      "value": "yesno(hookah_receipts_pct > 25)"
+    },
+    {
+      "match": "self-cooking or tableside cooking available",
+      "value": "yesno(self_cooking_available)"
+    },
+    {
+      "match": "live entertainment performed rap, punk",
+      "value": "yesno(live_ent_high_risk_genres)"
+    },
+    {
+      "match": "djs or bands/musical performances more than 3 days",
+      "value": "yesno(live_ent_days_per_week > 3)"
+    },
+    {
+      "match": "nationally known act",
+      "value": "yesno(live_ent_national_acts)"
+    },
+    {
+      "match": "valet parking done by employees",
+      "value": "yesno(valet_by_employees)"
+    },
+    {
+      "match": "25% or more college students",
+      "value": "yesno(college_student_clientele_pct >= 25)"
+    },
+    {
+      "match": "^(bbq\\ pits\\ or\\ smokers|oxygen\\ bars|kava\\ bars|gambling\\ machines\\ or\\ any\\ live\\ dealers|hookah\\ or\\ shisha|alcohol\\ without\\ liquid\\ \\(awol\\)|bottle\\ service\\ or\\ a\\ vip\\ section|cbd\\ sales\\ or\\ cbd\\ infused\\ beverages\\ sold|self\\-pouring\\ \\(for\\ alcoholic\\ beverages\\)|manufacturing\\ exposures\\ \\(e\\.g\\.\\ brewery\\ or\\ winery\\)|cigar\\ bars|aggressive\\ drink\\ specials|require\\ cover\\ charges|tableside\\ cooking|live\\ entertainment|regular\\ happy\\ hour\\ specials|valet\\ parking|swimming\\ pool|food\\ delivery|ice\\ cream\\ truck|banquet\\ hall/facilities)$",
+      "value": "ACTIVITY_CHECKBOXES.get(question.strip()) in premises_activities"
+    },
+    {
+      "match": "^none of the above$",
+      "value": "len(premises_activities) == 0 if business_category == 'restaurant' else True"
+    },
+    {
+      "match": "^alcohol sales$",
+      "value": "alcohol_sales"
+    },
+    {
+      "match": "^food sales$",
+      "value": "food_sales"
+    },
+    {
+      "match": "requested policy period",
+      "values": [
+        "mdy(effective_date)",
+        "mdy(policy_end_date)"
+      ]
+    },
+    {
+      "match": "don't have a target premium",
+      "value": "True"
+    },
+    {
+      "match": "^requested .* limit$",
+      "skip": true
+    },
+    {
+      "match": "additional information you'd like|attach any relevant documents|prioritize a timely response",
+      "skip": true
+    }
+  ],
+  "cards": [
+    {
+      "options": ".+",
+      "when_url": "/classOfBusiness",
+      "value": "GL_CLASS_LABELS[gl_class_code]"
+    },
+    {
+      "options": "^(less than 3 years|3-5 years|6 years or more)$",
+      "value": "'6 years or more' if owner_years_experience >= 6 else ('3-5 years' if owner_years_experience >= 3 else 'less than 3 years')"
+    }
+  ],
+  "constants": {
+    "ENTITY_TYPES": {
+      "llc": "Limited Liability Company",
+      "corporation": "Corporation",
+      "partnership": "Partnership",
+      "sole_proprietor": "Individual",
+      "nonprofit": "Other",
+      "other": "Other"
+    },
+    "STATE_NAMES": {
+      "CA": "California",
+      "CO": "Colorado",
+      "TX": "Texas",
+      "OR": "Oregon",
+      "AZ": "Arizona",
+      "NV": "Nevada",
+      "WA": "Washington"
+    },
+    "GL_VERTICALS": {
+      "restaurant": "Restaurants",
+      "contractor": "Contractors",
+      "retail": "Retail & Services",
+      "services": "Retail & Services",
+      "manufacturing": "Manufacturing",
+      "lessors_risk": "Lessors Risk Only",
+      "vacant": "Vacant Buildings",
+      "religious": "Churches and Other Houses of Worship"
+    },
+    "ACTIVITY_CHECKBOXES": {
+      "BBQ Pits or Smokers": "bbq_pits_or_smokers",
+      "Oxygen Bars": "oxygen_bar",
+      "Kava Bars": "kava_bar",
+      "Gambling Machines or Any Live Dealers": "gambling_machines_or_live_dealers",
+      "Hookah or Shisha": "hookah_or_shisha",
+      "Alcohol without Liquid (AWOL)": "alcohol_without_liquid",
+      "Bottle Service or a VIP Section": "bottle_service_or_vip_section",
+      "CBD sales or CBD infused beverages sold": "cbd_sales",
+      "Self-Pouring (for Alcoholic Beverages)": "self_pouring_alcohol",
+      "Manufacturing exposures (e.g. brewery or winery)": "brewing_or_winemaking_on_site",
+      "Cigar Bars": "cigar_bar",
+      "Aggressive Drink Specials": "aggressive_drink_specials",
+      "Require Cover Charges": "cover_charges",
+      "Tableside Cooking": "tableside_cooking",
+      "Live Entertainment": "live_entertainment",
+      "Regular Happy Hour Specials": "happy_hour_specials",
+      "Valet Parking": "valet_parking",
+      "Swimming Pool": "swimming_pool",
+      "Food Delivery": "food_delivery",
+      "Ice Cream Truck": "ice_cream_truck",
+      "Banquet hall/facilities": "banquet_hall"
+    },
+    "GL_CLASS_LABELS": {
+      "10026": "Antique Stores",
+      "10113": "Barber Shops",
+      "10115": "Beauty Parlors and Hair Styling Salons",
+      "10145": "Beverage Stores – Liquor or Wine",
+      "10146": "Beverage Stores – Soft Drinks or Beer",
+      "10204": "Books and Magazines Stores – Other than Not-For-Profit",
+      "10309": "Camera and Photographic Equipment Stores",
+      "10352": "Candy or Confectionery Stores",
+      "11127": "Clothing or Wearing Apparel Stores – Other than Not-For-Profit",
+      "11155": "Collectibles and Memorabilia Stores",
+      "11234": "Cosmetic, Hair or Skin Preparation Stores",
+      "12510": "Fabric Stores",
+      "12805": "Floor Covering Stores",
+      "13351": "Furniture Stores – Other than Not-For-Profit",
+      "13506": "Gift Shops and Souvenir Shops – Other than Not-For-Profit",
+      "13673": "Grocery Stores",
+      "13716": "Hardware Stores",
+      "13720": "Health Food Stores",
+      "14101": "Hobby, Craft or Artists' Supply Stores",
+      "14279": "Home Improvement Stores",
+      "14731": "Laundries and Dry Cleaners – Self-Service",
+      "14733": "Laundry and Dry Cleaning Stores",
+      "14913": "Locksmith",
+      "15538": "Musical Instrument Stores",
+      "15600": "Nail Salons",
+      "15991": "Paint, Wallpaper or Wallcovering Stores",
+      "15993": "Painting, Picture or Frame Stores",
+      "16403": "Pet Stores",
+      "16819": "Restaurant - Operated by Concessionaries - For Profit",
+      "16820": "Restaurant - Operated by Concessionaries - Non Profit",
+      "16900": "Restaurant - No Sale of Alcoholic Beverages - Table Service",
+      "16901": "Restaurant - No Sale of Alcoholic Beverages - No Table Service, Seating",
+      "16902": "Restaurant - No Sale of Alcoholic Beverages - No Seating",
+      "16905": "Restaurant - Bring Your Own Alcohol – Table service",
+      "16906": "Restaurant - Bring Your Own Alcohol – No Table Service, Seating",
+      "16910": "Restaurant - With Sale of Alcoholic Beverages <30% of Annual Receipts - Table Service",
+      "16911": "Restaurant - With Sale of Alcoholic Beverages <30% of Annual Receipts - No Table Service, Seating",
+      "16915": "Restaurant - With Sale of Alcoholic Beverages 30-75% of Annual Receipts - Dance Floor",
+      "16916": "Restaurant - With Sale of Alcoholic Beverages 30-75% of Annual Receipts - No Dance Floor",
+      "16920": "Restaurant - With Sale of Alcoholic Beverages >75% of Annual Receipts - Tables, Dance Floor, Table Service",
+      "16921": "Restaurant - With Sale of Alcoholic Beverages >75% of Annual Receipts - Tables, Dance Floor, No Table Service",
+      "16930": "Restaurant - With Sale of Alcoholic Beverages >75% of Annual Receipts - Tables, No Dance Floor, Table Service",
+      "16931": "Restaurant - With Sale of Alcoholic Beverages >75% of Annual Receipts - Tables, No Dance Floor, No Table Service",
+      "16940": "Restaurant - With Sale of Alcoholic Beverages >75% of Annual Receipts - Bar Service Only, No Tables, Dance Floor",
+      "16941": "Restaurant - With Sale of Alcoholic Beverages >75% of Annual Receipts - Bar Service Only, No Tables, No Dance Floor",
+      "18110": "Shoe Stores",
+      "18335": "Stationery or Paper Products Stores",
+      "43470": "Pest Control Services",
+      "49840": "Window Decorating",
+      "90089": "Advertising Sign Companies – Outdoor",
+      "90511": "Cleaning or Washing by Pressure Apparatus",
+      "90516": "Commercial Collection Receptacles – Construction Debris, Recyclables or Other Refuse",
+      "90670": "Decorator – Outdoor or Indoor Displays – Commercial or Residential",
+      "90739": "Convenience Stores – No Gas Station, Car Wash or Restaurant",
+      "90758": "Food Trucks and Trailers – Mobile Concessions",
+      "91111": "Air Conditioning Systems or Equipment – Dealers or Distributors and Installation, Servicing or Repair",
+      "91127": "Alarms and Alarm Systems – Installation, Servicing or Repair",
+      "91150": "Appliances and Accessories – Installation, Servicing or Repair – Commercial",
+      "91155": "Appliances and Accessories – Installation, Servicing or Repair – Household",
+      "91235": "Boat Repair and Servicing",
+      "91250": "Boiler Inspection, Installation, Cleaning or Repair",
+      "91300": "Remodeling Contractor",
+      "91302": "Cable Installation in Conduits or Subways",
+      "91340": "Carpentry – Construction of Residential Property Not Exceeding Three Stories in Height",
+      "91341": "Carpentry – Interior",
+      "91342": "Carpentry – Not Otherwise Classified",
+      "91343": "Carpentry – Shop Only",
+      "91405": "Carpet, Rug, Furniture or Upholstery Cleaning – on Customers' Premises",
+      "91436": "Ceiling or Wall Installation – Metal",
+      "91481": "Chimney Cleaning",
+      "91507": "Clay or Shale Digging",
+      "91523": "Cleaning – Outside Surfaces of Buildings and Other Exterior Surfaces",
+      "91551": "Communication Equipment Installation – Industrial or Commercial",
+      "91560": "Concrete Construction",
+      "91577": "Conduit Construction for Cables or Wires",
+      "91580": "General Contractors – Executive Supervisors or Executive Superintendents",
+      "91629": "Debris Removal, construction sites",
+      "91746": "Door, Window or Assembled Millwork – Installation, Service or Repair – Metal",
+      "92101": "Drilling – Other than Water",
+      "92102": "Drilling – Water",
+      "92215": "Driveway, Parking Area or Sidewalk – Paving or Repaving",
+      "92338": "Dry Wall or Wallboard Installation",
+      "92451": "Electrical Apparatus – Installation, Servicing or Repair – Not Otherwise Classified",
+      "92478": "Electrical Work – Within Buildings",
+      "94007": "Excavation",
+      "94276": "Fence Erection Contractors",
+      "94304": "Fire Extinguishers – Servicing, Refilling or Testing",
+      "94569": "Floor Covering Installation, excluding tile or stone",
+      "95124": "Furniture or Fixtures – Installation in Offices or Stores – Portable – Metal or Wood",
+      "95410": "Grading of Land",
+      "95487": "Greenhouse Erection",
+      "95505": "Guniting or Shot-Crete",
+      "95625": "Handyperson",
+      "95648": "Heating or Combined Heating and Air Conditioning Systems or Equipment – Dealers or Distributors and Installation, Servic",
+      "96053": "House Furnishings Installation",
+      "96408": "Insulation Work – Plastic",
+      "96409": "Insulation Work – Organic or Plastic in Solid State",
+      "96410": "Insulation Work – Mineral",
+      "96611": "Interior Decorators",
+      "96702": "Irrigation or Drainage System Construction",
+      "96816": "Janitorial Services",
+      "97047": "Landscape Gardening",
+      "97050": "Lawn Care Services",
+      "97221": "Machinery or Equipment – Farm – Installation, Servicing, Repair or Erection",
+      "97222": "Machinery or Equipment – Industrial – Installation, Servicing, or Repair",
+      "97223": "Machinery or Equipment – Installation, Servicing or Repair – Not Otherwise Classified",
+      "97447": "Masonry",
+      "97650": "Metal Erection – Decorative or Artistic",
+      "97652": "Metal Erection – In the Construction of Dwellings Not Exceeding Two Stories in Height",
+      "97653": "Metal Erection – Nonstructural",
+      "97655": "Metal Erection – Structural",
+      "98111": "Office Machines or Appliances – Installation, Inspection, Adjustment or Repair",
+      "98303": "Painting – Exterior – Buildings or Structures – Exceeding Three Stories in Height",
+      "98304": "Painting – Exterior – Buildings or Structures – Three Stories or Less in Height – Not Otherwise Classified",
+      "98305": "Painting – Interior – Buildings or Structures",
+      "98308": "Painting – Shop Only",
+      "98344": "Paperhanging",
+      "98449": "Plastering or Stucco Work",
+      "98482": "Plumbing – Commercial and Industrial",
+      "98483": "Plumbing – Residential or Domestic",
+      "98502": "Prefabricated Building Erection",
+      "98522": "Pressure Washing – Power Washing",
+      "98636": "Refrigeration Systems or Equipment – Dealers and Distributors and Installation, Servicing or Repair – Commercial",
+      "98640": "Renovating – Outside Surfaces of Buildings",
+      "98677": "Roofing – Commercial or Residential over Three Stories",
+      "98678": "Roofing – Residential – Three Stories and Under",
+      "98698": "Salvage Operations – Not Otherwise Classified",
+      "98699": "Salvage Operations – Removing, Sorting, Reconditioning and Distributing of Merchandise in Damaged Buildings and Incident",
+      "98705": "Sandblasting",
+      "98710": "Sand or Gravel Digging",
+      "98805": "Septic Tank Systems – Cleaning",
+      "98806": "Septic Tank Systems – Installation, Servicing or Repair",
+      "98813": "Sewer Cleaning",
+      "98820": "Sewer Mains or Connections Construction",
+      "98884": "Sheet Metal Work – Outside",
+      "98967": "Siding Installation",
+      "98993": "Sign Erection, Installation or Repair",
+      "99003": "Sign Painting or Lettering – Inside of Buildings",
+      "99004": "Sign Painting or Lettering – On Buildings or Structures",
+      "99080": "Solar Energy Contractors",
+      "99165": "Steam Pipe or Boiler Insulation",
+      "99315": "Street or Road Construction or Reconstruction",
+      "99321": "Street or Road Paving or Repaving, Surfacing or Resurfacing or Scraping",
+      "99505": "Swimming Pool Servicing",
+      "99506": "Swimming Pools – Installation, Servicing or Repair – Above Ground",
+      "99507": "Swimming Pools – Installation, Servicing or Repair – Below Ground",
+      "99572": "Tank Construction, Installation, Erection or Repair – Metal – Not Pressurized – within Buildings Exclusively",
+      "99613": "Telephone, Telegraph or Cable Television Line Construction",
+      "99650": "Television or Radio Receiving Set Installation or Repair",
+      "99709": "Tent or Canvas Goods – Erection, Removal or Repair – Away from Shop",
+      "99746": "Tile, Stone, Marble, Mosaic or Terrazzo Work – Interior Construction",
+      "99777": "Tree Pruning, Dusting, Spraying, Repairing, Trimming or Fumigating",
+      "99826": "Upholstering",
+      "99827": "Upholstering – Shop Only",
+      "99946": "Water Mains or Connections Construction",
+      "99948": "Water Softening Equipment – Installation, Servicing or Repair",
+      "99952": "Waterproofing – By Pressure Apparatus",
+      "99953": "Waterproofing – By Trowel – Exterior",
+      "99954": "Waterproofing – By Trowel – Interior or Insulation Work",
+      "99955": "Waterproofing",
+      "99969": "Welding or Cutting",
+      "99975": "Window Cleaning",
+      "99984": "Gutter Installation",
+      "99986": "Wrecking – Buildings or Structures – Not Otherwise Classified",
+      "99987": "Wrecking – Dismantling of Prefabricated Dwellings Not Exceeding Three Stories for Reerection"
+    }
+  },
+  "truth_note": "Reads the fact library (facts/). Every value is a neutral fact; this file turns facts into Pathpoint's wording.",
+  "resume": {
+    "why": "Reopen the submission a failed run left instead of starting another.",
+    "draft_exists_when_url": "/risk/[0-9a-f-]+/",
+    "draft_url_pattern": "(https://demo\\.pathpoint\\.dev/risk/[0-9a-f-]+)/",
+    "replace_steps": [
+      "start_submission",
+      "start_wait",
+      "no_thanks",
+      "start_flow"
+    ],
+    "steps": [
+      {
+        "do": "goto",
+        "url": "{draft_url}/edit/classOfBusiness"
+      },
+      {
+        "do": "wait",
+        "url": "/edit/",
+        "timeout": 40
+      }
+    ],
+    "max_attempts": 2
+  }
+}

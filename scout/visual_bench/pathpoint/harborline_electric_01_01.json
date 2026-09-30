@@ -1,0 +1,101 @@
+{
+ "url": "https://demo.pathpoint.dev/start/guidance/442df2c7-7625-451a-91b6-9dccfe242810",
+ "truth": [
+  {
+   "kind": "link",
+   "box": [
+    1234,
+    18,
+    1266,
+    50
+   ],
+   "label": "close",
+   "alts": [
+    "Find coverage with Pathpoint"
+   ],
+   "tag": "a",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "text_field",
+   "box": [
+    236,
+    115,
+    1044,
+    164
+   ],
+   "label": "Acme Construction LLC",
+   "alts": [
+    "Acme Construction LLC",
+    "What\u2019s the name of the company or business you want to insure?"
+   ],
+   "tag": "input",
+   "type": "text",
+   "checked": false
+  },
+  {
+   "kind": "dropdown",
+   "box": [
+    271,
+    244,
+    1051,
+    275
+   ],
+   "label": "Start typing address",
+   "alts": [
+    "Start typing address",
+    "\u200b"
+   ],
+   "tag": "input",
+   "type": "text",
+   "checked": false
+  },
+  {
+   "kind": "button",
+   "box": [
+    220,
+    458,
+    1062,
+    638
+   ],
+   "label": "Upload files",
+   "alts": [
+    "Client owns"
+   ],
+   "tag": "div",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "button",
+   "box": [
+    856,
+    671,
+    953,
+    703
+   ],
+   "label": "Skip",
+   "alts": [],
+   "tag": "button",
+   "type": "button",
+   "checked": false
+  },
+  {
+   "kind": "button",
+   "box": [
+    969,
+    671,
+    1061,
+    703
+   ],
+   "label": "Enter",
+   "alts": [
+    "Skip"
+   ],
+   "tag": "button",
+   "type": "button",
+   "checked": false
+  }
+ ]
+}

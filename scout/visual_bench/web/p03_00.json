@@ -1,0 +1,275 @@
+{
+ "url": "https://www.selenium.dev/selenium/web/web-form.html",
+ "truth": [
+  {
+   "kind": "text_field",
+   "box": [
+    82,
+    88,
+    438,
+    126
+   ],
+   "label": "Text input",
+   "alts": [],
+   "tag": "input",
+   "type": "text",
+   "checked": false
+  },
+  {
+   "kind": "text_field",
+   "box": [
+    82,
+    158,
+    438,
+    196
+   ],
+   "label": "Password",
+   "alts": [
+    "Text input"
+   ],
+   "tag": "input",
+   "type": "password",
+   "checked": false
+  },
+  {
+   "kind": "text_field",
+   "box": [
+    82,
+    228,
+    438,
+    314
+   ],
+   "label": "Textarea",
+   "alts": [
+    "Password"
+   ],
+   "tag": "textarea",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "text_field",
+   "box": [
+    82,
+    346,
+    438,
+    384
+   ],
+   "label": "Disabled input",
+   "alts": [
+    "Disabled input",
+    "Textarea"
+   ],
+   "tag": "input",
+   "type": "text",
+   "checked": false
+  },
+  {
+   "kind": "text_field",
+   "box": [
+    82,
+    416,
+    438,
+    454
+   ],
+   "label": "Readonly input",
+   "alts": [
+    "Disabled input"
+   ],
+   "tag": "input",
+   "type": "text",
+   "checked": false
+  },
+  {
+   "kind": "link",
+   "box": [
+    82,
+    480,
+    205,
+    499
+   ],
+   "label": "Return to index",
+   "alts": [
+    "Readonly input"
+   ],
+   "tag": "a",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "dropdown",
+   "box": [
+    462,
+    88,
+    818,
+    126
+   ],
+   "label": "Dropdown (select) Open this select menu One Two Three",
+   "alts": [
+    "Text input Password Textarea Disabled input Readonly input Return to index"
+   ],
+   "tag": "select",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "text_field",
+   "box": [
+    462,
+    158,
+    818,
+    196
+   ],
+   "label": "Dropdown (datalist)",
+   "alts": [
+    "Type to search...",
+    "Dropdown (select) Open this select menu One Two Three"
+   ],
+   "tag": "input",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "button",
+   "box": [
+    462,
+    228,
+    818,
+    266
+   ],
+   "label": "File input",
+   "alts": [
+    "Dropdown (datalist)"
+   ],
+   "tag": "input",
+   "type": "file",
+   "checked": false
+  },
+  {
+   "kind": "checkbox",
+   "box": [
+    462,
+    278,
+    478,
+    294
+   ],
+   "label": "Checked checkbox",
+   "alts": [
+    "File input"
+   ],
+   "tag": "input",
+   "type": "checkbox",
+   "checked": true
+  },
+  {
+   "kind": "checkbox",
+   "box": [
+    462,
+    302,
+    478,
+    318
+   ],
+   "label": "Default checkbox",
+   "alts": [
+    "Checked checkbox"
+   ],
+   "tag": "input",
+   "type": "checkbox",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "box": [
+    462,
+    328,
+    478,
+    344
+   ],
+   "label": "Checked radio",
+   "alts": [
+    "Checked checkbox Default checkbox"
+   ],
+   "tag": "input",
+   "type": "radio",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "box": [
+    462,
+    354,
+    478,
+    370
+   ],
+   "label": "Default radio",
+   "alts": [
+    "Checked radio"
+   ],
+   "tag": "input",
+   "type": "radio",
+   "checked": false
+  },
+  {
+   "kind": "button",
+   "box": [
+    462,
+    392,
+    545,
+    430
+   ],
+   "label": "Submit",
+   "alts": [
+    "Default radio"
+   ],
+   "tag": "button",
+   "type": "submit",
+   "checked": false
+  },
+  {
+   "kind": "other",
+   "box": [
+    842,
+    88,
+    890,
+    128
+   ],
+   "label": "Color picker",
+   "alts": [],
+   "tag": "input",
+   "type": "color",
+   "checked": false
+  },
+  {
+   "kind": "text_field",
+   "box": [
+    842,
+    160,
+    1198,
+    198
+   ],
+   "label": "Date picker",
+   "alts": [
+    "Color picker"
+   ],
+   "tag": "input",
+   "type": "text",
+   "checked": false
+  },
+  {
+   "kind": "other",
+   "box": [
+    842,
+    230,
+    1198,
+    254
+   ],
+   "label": "Example range",
+   "alts": [
+    "Date picker"
+   ],
+   "tag": "input",
+   "type": "range",
+   "checked": false
+  }
+ ]
+}

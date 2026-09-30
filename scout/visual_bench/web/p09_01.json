@@ -1,0 +1,67 @@
+{
+ "url": "https://smartchoice.pk/insurance/travel",
+ "truth": [
+  {
+   "kind": "button",
+   "box": [
+    97,
+    -32,
+    580,
+    20
+   ],
+   "label": "View Quotes",
+   "alts": [
+    "Passenger Travelling"
+   ],
+   "tag": "button",
+   "type": "button",
+   "checked": false
+  },
+  {
+   "kind": "link",
+   "box": [
+    858,
+    243,
+    975,
+    278
+   ],
+   "label": "",
+   "alts": [
+    "iOS Android"
+   ],
+   "tag": "a",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "link",
+   "box": [
+    856,
+    286,
+    976,
+    320
+   ],
+   "label": "",
+   "alts": [
+    "iOS Android"
+   ],
+   "tag": "a",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "link",
+   "box": [
+    1207,
+    729,
+    1257,
+    779
+   ],
+   "label": "",
+   "alts": [],
+   "tag": "a",
+   "type": "",
+   "checked": false
+  }
+ ]
+}

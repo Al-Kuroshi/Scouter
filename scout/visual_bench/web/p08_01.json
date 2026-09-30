@@ -1,0 +1,271 @@
+{
+ "url": "https://www.statelife.com.pk/en/page/forms-new",
+ "truth": [
+  {
+   "kind": "link",
+   "box": [
+    106,
+    0,
+    250,
+    70
+   ],
+   "label": "State Health",
+   "alts": [],
+   "tag": "a",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "link",
+   "box": [
+    250,
+    0,
+    366,
+    70
+   ],
+   "label": "Products",
+   "alts": [
+    "State Health"
+   ],
+   "tag": "a",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "link",
+   "box": [
+    366,
+    0,
+    530,
+    70
+   ],
+   "label": "Digital Services",
+   "alts": [
+    "Products"
+   ],
+   "tag": "a",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "link",
+   "box": [
+    530,
+    0,
+    790,
+    70
+   ],
+   "label": "Financials And Investments",
+   "alts": [
+    "Digital Services"
+   ],
+   "tag": "a",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "link",
+   "box": [
+    790,
+    0,
+    906,
+    70
+   ],
+   "label": "About Us",
+   "alts": [
+    "Financials And Investments"
+   ],
+   "tag": "a",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "link",
+   "box": [
+    906,
+    0,
+    1040,
+    70
+   ],
+   "label": "Real Estate",
+   "alts": [
+    "About Us"
+   ],
+   "tag": "a",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "link",
+   "box": [
+    1040,
+    0,
+    1174,
+    70
+   ],
+   "label": "Contact Us",
+   "alts": [
+    "Real Estate"
+   ],
+   "tag": "a",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "button",
+   "box": [
+    218,
+    289,
+    428,
+    339
+   ],
+   "label": "DOWNLOAD",
+   "alts": [
+    "Non Medical Revival Form"
+   ],
+   "tag": "button",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "link",
+   "box": [
+    273,
+    301,
+    374,
+    327
+   ],
+   "label": "DOWNLOAD",
+   "alts": [
+    "Non Medical Revival Form"
+   ],
+   "tag": "a",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "button",
+   "box": [
+    498,
+    289,
+    708,
+    339
+   ],
+   "label": "DOWNLOAD",
+   "alts": [
+    "Medical Revival Form"
+   ],
+   "tag": "button",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "link",
+   "box": [
+    553,
+    301,
+    654,
+    327
+   ],
+   "label": "DOWNLOAD",
+   "alts": [
+    "Medical Revival Form"
+   ],
+   "tag": "a",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "button",
+   "box": [
+    778,
+    289,
+    988,
+    339
+   ],
+   "label": "DOWNLOAD",
+   "alts": [
+    "Declaration in Proposal / Policy no"
+   ],
+   "tag": "button",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "link",
+   "box": [
+    833,
+    301,
+    934,
+    327
+   ],
+   "label": "DOWNLOAD",
+   "alts": [
+    "Declaration in Proposal / Policy no"
+   ],
+   "tag": "a",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "button",
+   "box": [
+    223,
+    522,
+    424,
+    572
+   ],
+   "label": "DOWNLOAD",
+   "alts": [
+    "Revival of Policy"
+   ],
+   "tag": "button",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "link",
+   "box": [
+    273,
+    534,
+    374,
+    560
+   ],
+   "label": "DOWNLOAD",
+   "alts": [
+    "Revival of Policy"
+   ],
+   "tag": "a",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "link",
+   "box": [
+    842,
+    789,
+    1198,
+    1045
+   ],
+   "label": "Help Desk",
+   "alts": [],
+   "tag": "a",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "button",
+   "box": [
+    1170,
+    690,
+    1250,
+    770
+   ],
+   "label": "",
+   "alts": [],
+   "tag": "button",
+   "type": "",
+   "checked": false
+  }
+ ]
+}

@@ -1,0 +1,576 @@
+{
+ "url": "https://demo.pathpoint.dev/risk/ed795eac-622f-48e2-94d8-6c7163fe3bcf/edit/eligibility",
+ "truth": [
+  {
+   "kind": "link",
+   "box": [
+    1234,
+    22,
+    1266,
+    54
+   ],
+   "label": "close",
+   "alts": [],
+   "tag": "a",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "link",
+   "box": [
+    36,
+    101,
+    239,
+    125
+   ],
+   "label": "Class of Business 1/1",
+   "alts": [],
+   "tag": "a",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "link",
+   "box": [
+    36,
+    161,
+    239,
+    185
+   ],
+   "label": "General Information 15/15",
+   "alts": [
+    "Class of Business 1/1"
+   ],
+   "tag": "a",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "link",
+   "box": [
+    36,
+    221,
+    239,
+    245
+   ],
+   "label": "Eligibility 1/20",
+   "alts": [
+    "General Information 15/15"
+   ],
+   "tag": "a",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "link",
+   "box": [
+    36,
+    281,
+    239,
+    305
+   ],
+   "label": "Exposures 4/5",
+   "alts": [
+    "Eligibility 1/20"
+   ],
+   "tag": "a",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "link",
+   "box": [
+    36,
+    341,
+    239,
+    365
+   ],
+   "label": "Coverage Details 5/8",
+   "alts": [
+    "Exposures 4/5"
+   ],
+   "tag": "a",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "link",
+   "box": [
+    36,
+    401,
+    239,
+    425
+   ],
+   "label": "Review",
+   "alts": [
+    "Coverage Details 5/8"
+   ],
+   "tag": "a",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "checkbox",
+   "box": [
+    354,
+    117,
+    392,
+    147
+   ],
+   "label": "BBQ Pits or Smokers",
+   "alts": [],
+   "tag": "input",
+   "type": "checkbox",
+   "checked": false
+  },
+  {
+   "kind": "checkbox",
+   "box": [
+    354,
+    163,
+    392,
+    193
+   ],
+   "label": "Oxygen Bars",
+   "alts": [
+    "BBQ Pits or Smokers"
+   ],
+   "tag": "input",
+   "type": "checkbox",
+   "checked": false
+  },
+  {
+   "kind": "checkbox",
+   "box": [
+    354,
+    209,
+    392,
+    239
+   ],
+   "label": "Kava Bars",
+   "alts": [
+    "Oxygen Bars"
+   ],
+   "tag": "input",
+   "type": "checkbox",
+   "checked": false
+  },
+  {
+   "kind": "checkbox",
+   "box": [
+    354,
+    255,
+    392,
+    285
+   ],
+   "label": "Gambling Machines or Any Live Dealers",
+   "alts": [
+    "Kava Bars"
+   ],
+   "tag": "input",
+   "type": "checkbox",
+   "checked": false
+  },
+  {
+   "kind": "checkbox",
+   "box": [
+    354,
+    301,
+    392,
+    331
+   ],
+   "label": "Hookah or Shisha",
+   "alts": [
+    "Gambling Machines or Any Live Dealers"
+   ],
+   "tag": "input",
+   "type": "checkbox",
+   "checked": false
+  },
+  {
+   "kind": "checkbox",
+   "box": [
+    354,
+    347,
+    392,
+    377
+   ],
+   "label": "Alcohol without Liquid (AWOL)",
+   "alts": [
+    "Hookah or Shisha"
+   ],
+   "tag": "input",
+   "type": "checkbox",
+   "checked": false
+  },
+  {
+   "kind": "checkbox",
+   "box": [
+    354,
+    393,
+    392,
+    423
+   ],
+   "label": "Bottle Service or a VIP Section",
+   "alts": [
+    "Alcohol without Liquid (AWOL)"
+   ],
+   "tag": "input",
+   "type": "checkbox",
+   "checked": false
+  },
+  {
+   "kind": "checkbox",
+   "box": [
+    354,
+    439,
+    392,
+    469
+   ],
+   "label": "CBD sales or CBD infused beverages sold",
+   "alts": [
+    "Bottle Service or a VIP Section"
+   ],
+   "tag": "input",
+   "type": "checkbox",
+   "checked": false
+  },
+  {
+   "kind": "checkbox",
+   "box": [
+    354,
+    485,
+    392,
+    515
+   ],
+   "label": "Self-Pouring (for Alcoholic Beverages)",
+   "alts": [
+    "CBD sales or CBD infused beverages sold"
+   ],
+   "tag": "input",
+   "type": "checkbox",
+   "checked": false
+  },
+  {
+   "kind": "checkbox",
+   "box": [
+    354,
+    531,
+    392,
+    561
+   ],
+   "label": "Manufacturing exposures (e.g. brewery or winery)",
+   "alts": [
+    "Self-Pouring (for Alcoholic Beverages)"
+   ],
+   "tag": "input",
+   "type": "checkbox",
+   "checked": false
+  },
+  {
+   "kind": "checkbox",
+   "box": [
+    354,
+    577,
+    392,
+    607
+   ],
+   "label": "Cigar Bars",
+   "alts": [
+    "Manufacturing exposures (e.g. brewery or winery)"
+   ],
+   "tag": "input",
+   "type": "checkbox",
+   "checked": false
+  },
+  {
+   "kind": "checkbox",
+   "box": [
+    354,
+    623,
+    392,
+    653
+   ],
+   "label": "Aggressive Drink Specials",
+   "alts": [
+    "Cigar Bars"
+   ],
+   "tag": "input",
+   "type": "checkbox",
+   "checked": false
+  },
+  {
+   "kind": "checkbox",
+   "box": [
+    354,
+    669,
+    392,
+    699
+   ],
+   "label": "Require Cover Charges",
+   "alts": [
+    "Aggressive Drink Specials"
+   ],
+   "tag": "input",
+   "type": "checkbox",
+   "checked": false
+  },
+  {
+   "kind": "checkbox",
+   "box": [
+    354,
+    715,
+    392,
+    745
+   ],
+   "label": "Tableside Cooking",
+   "alts": [
+    "Require Cover Charges"
+   ],
+   "tag": "input",
+   "type": "checkbox",
+   "checked": false
+  },
+  {
+   "kind": "button",
+   "box": [
+    218,
+    753,
+    346,
+    777
+   ],
+   "label": "Share Feedback",
+   "alts": [],
+   "tag": "button",
+   "type": "button",
+   "checked": false
+  },
+  {
+   "kind": "link",
+   "box": [
+    790,
+    749,
+    918,
+    781
+   ],
+   "label": "Back",
+   "alts": [
+    "Share Feedback"
+   ],
+   "tag": "a",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "button",
+   "box": [
+    934,
+    749,
+    1062,
+    781
+   ],
+   "label": "Next",
+   "alts": [
+    "Back"
+   ],
+   "tag": "button",
+   "type": "button",
+   "checked": false
+  },
+  {
+   "kind": "clickable",
+   "box": [
+    1194,
+    22,
+    1226,
+    54
+   ],
+   "label": "",
+   "alts": [],
+   "tag": "div",
+   "type": ""
+  },
+  {
+   "kind": "clickable",
+   "box": [
+    359,
+    117,
+    1113,
+    147
+   ],
+   "label": "BBQ Pits or Smokers",
+   "alts": [],
+   "tag": "label",
+   "type": ""
+  },
+  {
+   "kind": "clickable",
+   "box": [
+    359,
+    163,
+    1113,
+    193
+   ],
+   "label": "Oxygen Bars",
+   "alts": [],
+   "tag": "label",
+   "type": ""
+  },
+  {
+   "kind": "clickable",
+   "box": [
+    359,
+    209,
+    1113,
+    239
+   ],
+   "label": "Kava Bars",
+   "alts": [],
+   "tag": "label",
+   "type": ""
+  },
+  {
+   "kind": "clickable",
+   "box": [
+    359,
+    255,
+    1113,
+    285
+   ],
+   "label": "Gambling Machines or Any Live Dealers",
+   "alts": [],
+   "tag": "label",
+   "type": ""
+  },
+  {
+   "kind": "clickable",
+   "box": [
+    359,
+    301,
+    1113,
+    331
+   ],
+   "label": "Hookah or Shisha",
+   "alts": [],
+   "tag": "label",
+   "type": ""
+  },
+  {
+   "kind": "clickable",
+   "box": [
+    359,
+    347,
+    1113,
+    377
+   ],
+   "label": "Alcohol without Liquid (AWOL)",
+   "alts": [],
+   "tag": "label",
+   "type": ""
+  },
+  {
+   "kind": "clickable",
+   "box": [
+    359,
+    393,
+    1113,
+    423
+   ],
+   "label": "Bottle Service or a VIP Section",
+   "alts": [],
+   "tag": "label",
+   "type": ""
+  },
+  {
+   "kind": "clickable",
+   "box": [
+    359,
+    439,
+    1113,
+    469
+   ],
+   "label": "CBD sales or CBD infused beverages sold",
+   "alts": [],
+   "tag": "label",
+   "type": ""
+  },
+  {
+   "kind": "clickable",
+   "box": [
+    359,
+    485,
+    1113,
+    515
+   ],
+   "label": "Self-Pouring (for Alcoholic Beverages)",
+   "alts": [],
+   "tag": "label",
+   "type": ""
+  },
+  {
+   "kind": "clickable",
+   "box": [
+    359,
+    531,
+    1113,
+    561
+   ],
+   "label": "Manufacturing exposures (e.g. brewery or winery)",
+   "alts": [],
+   "tag": "label",
+   "type": ""
+  },
+  {
+   "kind": "clickable",
+   "box": [
+    359,
+    577,
+    1113,
+    607
+   ],
+   "label": "Cigar Bars",
+   "alts": [],
+   "tag": "label",
+   "type": ""
+  },
+  {
+   "kind": "clickable",
+   "box": [
+    359,
+    623,
+    1113,
+    653
+   ],
+   "label": "Aggressive Drink Specials",
+   "alts": [],
+   "tag": "label",
+   "type": ""
+  },
+  {
+   "kind": "clickable",
+   "box": [
+    359,
+    669,
+    1113,
+    699
+   ],
+   "label": "Require Cover Charges",
+   "alts": [],
+   "tag": "label",
+   "type": ""
+  },
+  {
+   "kind": "clickable",
+   "box": [
+    359,
+    715,
+    1113,
+    745
+   ],
+   "label": "Tableside Cooking",
+   "alts": [],
+   "tag": "label",
+   "type": ""
+  }
+ ]
+}

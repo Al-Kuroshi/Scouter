@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scout fixture</title>
+<style>
+  body { font: 15px system-ui, sans-serif; margin: 0; background: #fafafa; color: #111; }
+  header, main, footer { padding: 16px 24px; }
+  header { background: #1e293b; color: #fff; display: flex; gap: 16px; align-items: center; }
+  header a { color: #cbd5e1; }
+  section { background: #fff; border: 1px solid #e5e5e5; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+  .card { border: 1px solid #ddd; border-radius: 8px; padding: 12px; width: 220px; cursor: pointer; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .fake-btn { background: #2563eb; color: #fff; padding: 8px 12px; border-radius: 6px; display: inline-block; }
+  [role=tabpanel][hidden] { display: none; }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.4); display: none; align-items: center; justify-content: center; }
+  .modal-backdrop.open { display: flex; }
+  .modal { background: #fff; padding: 24px; border-radius: 8px; width: 360px; }
+  .custom-check input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .custom-check span { display: inline-block; padding: 6px 10px; border: 1px solid #999; border-radius: 4px; cursor: pointer; }
+  #menu { display: none; }
+  #menu.open { display: block; }
+  .spacer { height: 900px; }
+</style>
+</head>
+<body>
+<header>
+  <strong>Fixture</strong>
+  <nav class="row">
+    <a href="second_page.html">Second page</a>
+    <a href="second_page.html" target="_blank">Second page (new tab)</a>
+    <a href="#details">Jump to details</a>
+    <a href="mailto:someone@example.com">Email us</a>
+  </nav>
+</header>
+
+<main>
+  <section>
+    <h2>Buttons</h2>
+    <div class="row">
+      <button id="toggle-text" type="button">Toggle message</button>
+      <span id="message"></span>
+      <button type="button" id="open-modal">Open modal</button>
+      <button type="button" onclick="alert('Hello from alert')">Show alert</button>
+      <button type="button" disabled>Disabled button</button>
+      <button type="button" id="danger">Delete account</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Custom clickables</h2>
+    <div class="row">
+      <div id="listener-div" class="fake-btn">Listener-only div</div>
+      <div class="card" id="card" onclick="this.querySelector('p').textContent='Card clicked'">
+        <strong>Clickable card</strong><p>Click me</p>
+      </div>
+      <div tabindex="0" role="button" id="aria-btn" class="fake-btn">ARIA button</div>
+      <scout-widget></scout-widget>
+    </div>
+  </section>
+
+  <section>
+    <h2>Menu and disclosure</h2>
+    <button type="button" id="menu-btn" aria-expanded="false" aria-controls="menu">Options menu</button>
+    <ul id="menu" role="menu">
+      <li><a role="menuitem" href="#" onclick="event.preventDefault()">Menu item one</a></li>
+      <li><a role="menuitem" href="#" onclick="event.preventDefault()">Menu item two</a></li>
+    </ul>
+    <details id="details"><summary>More details</summary><p>Hidden details text <button type="button">Inner button</button></p></details>
+  </section>
+
+  <section>
+    <h2>Tabs</h2>
+    <div role="tablist">
+      <button role="tab" aria-selected="true" aria-controls="p1" id="t1">Tab one</button>
+      <button role="tab" aria-selected="false" aria-controls="p2" id="t2">Tab two</button>
+    </div>
+    <div role="tabpanel" id="p1">Panel one content</div>
+    <div role="tabpanel" id="p2" hidden>Panel two content <button type="button">Panel two button</button></div>
+  </section>
+
+  <section>
+    <h2>Form (GET)</h2>
+    <form id="search-form" action="second_page.html" method="get" class="row">
+      <input type="search" name="q" placeholder="Search">
+      <input type="email" name="email" placeholder="Email">
+      <input type="number" name="qty" min="1" max="9">
+      <select name="colour"><option>Red</option><option>Green</option><option>Blue</option></select>
+      <label><input type="checkbox" name="news"> Newsletter</label>
+      <label><input type="radio" name="size" value="s"> Small</label>
+      <label><input type="radio" name="size" value="l"> Large</label>
+      <label class="custom-check"><input type="checkbox" name="fancy"><span>Custom checkbox</span></label>
+      <input type="range" name="vol" min="0" max="10">
+      <input type="date" name="when">
+      <input type="file" name="upload">
+      <textarea name="notes" placeholder="Notes"></textarea>
+      <button type="submit">Search</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Form (POST)</h2>
+    <form id="post-form" action="second_page.html" method="post">
+      <input type="text" name="name" placeholder="Your name">
+      <button type="submit">Register</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Iframe</h2>
+    <iframe title="inner" style="width:320px;height:80px;border:1px solid #ccc"
+      srcdoc="<button onclick=&quot;this.textContent='Clicked in frame'&quot;>Frame button</button>"></iframe>
+  </section>
+
+  <div class="spacer"></div>
+  <section id="lazy-zone"><h2>Lazy section</h2><p>Content loads when scrolled into view.</p></section>
+</main>
+
+<footer><a href="https://example.com/">External link</a></footer>
+
+<div class="modal-backdrop" id="backdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Example modal">
+    <p>This is a modal.</p>
+    <input type="text" placeholder="Modal input">
+    <button type="button" id="close-modal">Close</button>
+  </div>
+</div>
+
+<script>
+  document.getElementById('toggle-text').addEventListener('click', () => {
+    const m = document.getElementById('message');
+    m.textContent = m.textContent ? '' : 'Hello!';
+  });
+  document.getElementById('listener-div').addEventListener('click', (e) => {
+    e.target.textContent = 'Listener fired';
+  });
+  document.getElementById('aria-btn').addEventListener('click', (e) => { e.target.style.background = '#16a34a'; });
+  const backdrop = document.getElementById('backdrop');
+  document.getElementById('open-modal').addEventListener('click', () => backdrop.classList.add('open'));
+  document.getElementById('close-modal').addEventListener('click', () => backdrop.classList.remove('open'));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') backdrop.classList.remove('open'); });
+  document.getElementById('danger').addEventListener('click', () => alert('This would delete the account'));
+  const menuBtn = document.getElementById('menu-btn');
+  menuBtn.addEventListener('click', () => {
+    const open = menuBtn.getAttribute('aria-expanded') === 'true';
+    menuBtn.setAttribute('aria-expanded', String(!open));
+    document.getElementById('menu').classList.toggle('open', !open);
+  });
+  document.querySelectorAll('[role=tab]').forEach((tab) => tab.addEventListener('click', () => {
+    document.querySelectorAll('[role=tab]').forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }));
+
+  customElements.define('scout-widget', class extends HTMLElement {
+    constructor() {
+      super();
+      const root = this.attachShadow({ mode: 'open' });
+      root.innerHTML = '<button part="b">Shadow DOM button</button>';
+      root.querySelector('button').addEventListener('click', (e) => { e.target.textContent = 'Shadow clicked'; });
+    }
+  });
+
+  new IntersectionObserver((entries, obs) => {
+    if (entries.some((e) => e.isIntersecting)) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = 'Lazy loaded button';
+      b.addEventListener('click', () => { b.textContent = 'Lazy clicked'; });
+      document.getElementById('lazy-zone').appendChild(b);
+      obs.disconnect();
+    }
+  }).observe(document.getElementById('lazy-zone'));
+</script>
+</body>
+</html>

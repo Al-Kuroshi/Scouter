@@ -1,0 +1,37 @@
+{
+ "url": "https://the-internet.herokuapp.com/dropdown",
+ "truth": [
+  {
+   "kind": "dropdown",
+   "box": [
+    155,
+    89,
+    1125,
+    112
+   ],
+   "label": "",
+   "alts": [
+    "Dropdown List"
+   ],
+   "tag": "select",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "link",
+   "box": [
+    609,
+    166,
+    769,
+    185
+   ],
+   "label": "Elemental Selenium",
+   "alts": [
+    "Dropdown List Please select an option Option 1 Option 2"
+   ],
+   "tag": "a",
+   "type": "",
+   "checked": false
+  }
+ ]
+}

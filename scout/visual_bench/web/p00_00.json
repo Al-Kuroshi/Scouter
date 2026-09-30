@@ -1,0 +1,372 @@
+{
+ "url": "file:///home/daslaptop/OCR/scout/fixtures/test_page.html",
+ "truth": [
+  {
+   "kind": "link",
+   "box": [
+    100,
+    16,
+    198,
+    34
+   ],
+   "label": "Second page",
+   "alts": [
+    "Fixture"
+   ],
+   "tag": "a",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "link",
+   "box": [
+    210,
+    16,
+    384,
+    34
+   ],
+   "label": "Second page (new tab)",
+   "alts": [
+    "Second page"
+   ],
+   "tag": "a",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "link",
+   "box": [
+    396,
+    16,
+    509,
+    34
+   ],
+   "label": "Jump to details",
+   "alts": [
+    "Second page (new tab)"
+   ],
+   "tag": "a",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "link",
+   "box": [
+    521,
+    16,
+    585,
+    34
+   ],
+   "label": "Email us",
+   "alts": [
+    "Jump to details"
+   ],
+   "tag": "a",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "button",
+   "box": [
+    41,
+    146,
+    162,
+    167
+   ],
+   "label": "Toggle message",
+   "alts": [
+    "Buttons"
+   ],
+   "tag": "button",
+   "type": "button",
+   "checked": false
+  },
+  {
+   "kind": "button",
+   "box": [
+    186,
+    146,
+    281,
+    167
+   ],
+   "label": "Open modal",
+   "alts": [
+    "Toggle message"
+   ],
+   "tag": "button",
+   "type": "button",
+   "checked": false
+  },
+  {
+   "kind": "button",
+   "box": [
+    293,
+    146,
+    378,
+    167
+   ],
+   "label": "Show alert",
+   "alts": [
+    "Open modal"
+   ],
+   "tag": "button",
+   "type": "button",
+   "checked": false
+  },
+  {
+   "kind": "button",
+   "box": [
+    390,
+    146,
+    509,
+    167
+   ],
+   "label": "Disabled button",
+   "alts": [
+    "Show alert"
+   ],
+   "tag": "button",
+   "type": "button",
+   "checked": false
+  },
+  {
+   "kind": "button",
+   "box": [
+    521,
+    146,
+    635,
+    167
+   ],
+   "label": "Delete account",
+   "alts": [
+    "Disabled button"
+   ],
+   "tag": "button",
+   "type": "button",
+   "checked": false
+  },
+  {
+   "kind": "button",
+   "box": [
+    459,
+    310,
+    573,
+    344
+   ],
+   "label": "ARIA button",
+   "alts": [
+    "Clickable card Click me"
+   ],
+   "tag": "div",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "button",
+   "box": [
+    41,
+    486,
+    148,
+    507
+   ],
+   "label": "Options menu",
+   "alts": [
+    "Menu and disclosure"
+   ],
+   "tag": "button",
+   "type": "button",
+   "checked": false
+  },
+  {
+   "kind": "button",
+   "box": [
+    41,
+    638,
+    107,
+    659
+   ],
+   "label": "Tab one",
+   "alts": [
+    "Tabs"
+   ],
+   "tag": "button",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "button",
+   "box": [
+    112,
+    638,
+    178,
+    659
+   ],
+   "label": "Tab two",
+   "alts": [
+    "Tab one"
+   ],
+   "tag": "button",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "text_field",
+   "box": [
+    41,
+    796,
+    220,
+    817
+   ],
+   "label": "Search",
+   "alts": [
+    "Search",
+    "Form (GET)"
+   ],
+   "tag": "input",
+   "type": "search",
+   "checked": false
+  },
+  {
+   "kind": "text_field",
+   "box": [
+    232,
+    796,
+    411,
+    817
+   ],
+   "label": "Email",
+   "alts": [
+    "Email",
+    "Form (GET)"
+   ],
+   "tag": "input",
+   "type": "email",
+   "checked": false
+  },
+  {
+   "kind": "text_field",
+   "box": [
+    423,
+    796,
+    484,
+    817
+   ],
+   "label": "",
+   "alts": [
+    "Form (GET)"
+   ],
+   "tag": "input",
+   "type": "number",
+   "checked": false
+  },
+  {
+   "kind": "dropdown",
+   "box": [
+    496,
+    797,
+    557,
+    816
+   ],
+   "label": "",
+   "alts": [
+    "Form (GET)"
+   ],
+   "tag": "select",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "checkbox",
+   "box": [
+    573,
+    800,
+    586,
+    813
+   ],
+   "label": "Newsletter",
+   "alts": [
+    "Red Green Blue"
+   ],
+   "tag": "input",
+   "type": "checkbox",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "box": [
+    692,
+    800,
+    705,
+    813
+   ],
+   "label": "Small",
+   "alts": [
+    "Newsletter"
+   ],
+   "tag": "input",
+   "type": "radio",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "box": [
+    771,
+    800,
+    784,
+    813
+   ],
+   "label": "Large",
+   "alts": [
+    "Small"
+   ],
+   "tag": "input",
+   "type": "radio",
+   "checked": false
+  },
+  {
+   "kind": "checkbox",
+   "box": [
+    846,
+    791,
+    1002,
+    823
+   ],
+   "label": "Custom checkbox",
+   "alts": [
+    "Large"
+   ],
+   "tag": "input",
+   "type": "checkbox",
+   "checked": false
+  },
+  {
+   "kind": "other",
+   "box": [
+    1016,
+    799,
+    1145,
+    815
+   ],
+   "label": "",
+   "alts": [
+    "Custom checkbox"
+   ],
+   "tag": "input",
+   "type": "range",
+   "checked": false
+  },
+  {
+   "kind": "clickable",
+   "box": [
+    201,
+    281,
+    447,
+    373
+   ],
+   "label": "Clickable card Click me",
+   "alts": [],
+   "tag": "div",
+   "type": ""
+  }
+ ]
+}

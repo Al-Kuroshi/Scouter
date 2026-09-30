@@ -1,0 +1,38 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Canvas form (visual detection test)</title></head>
+<body style="margin:0;background:#f8fafc;font-family:Arial,sans-serif">
+<!-- A form drawn entirely on a canvas: nothing here is visible to DOM discovery. -->
+<canvas id="c" width="900" height="620"></canvas>
+<script>
+const c = document.getElementById('c'), g = c.getContext('2d');
+g.fillStyle = '#f8fafc'; g.fillRect(0, 0, 900, 620);
+g.fillStyle = '#0f172a'; g.font = 'bold 26px Arial'; g.fillText('Apply for cover', 40, 50);
+function label(t, x, y) { g.fillStyle = '#1e293b'; g.font = '16px Arial'; g.fillText(t, x, y); }
+function field(x, y, w, h, ph) {
+  g.fillStyle = '#ffffff'; g.fillRect(x, y, w, h);
+  g.strokeStyle = '#94a3b8'; g.lineWidth = 1.5; g.strokeRect(x + .5, y + .5, w, h);
+  if (ph) { g.fillStyle = '#94a3b8'; g.font = '15px Arial'; g.fillText(ph, x + 12, y + h / 2 + 5); }
+}
+label('Full name', 40, 100); field(40, 110, 360, 40, '');
+label('Email address', 460, 100); field(460, 110, 360, 40, 'you@example.com');
+label('Country', 40, 190); field(40, 200, 360, 40, 'Select a country');
+g.strokeStyle = '#334155'; g.lineWidth = 2; g.beginPath(); g.moveTo(370, 214); g.lineTo(378, 224); g.lineTo(386, 214); g.stroke();
+label('Date of birth', 460, 190); field(460, 200, 200, 40, 'MM/DD/YYYY');
+label('Do you smoke?', 40, 290);
+function radio(x, y, on, t) {
+  g.beginPath(); g.arc(x, y, 9, 0, Math.PI * 2); g.fillStyle = '#fff'; g.fill(); g.strokeStyle = '#475569'; g.lineWidth = 2; g.stroke();
+  if (on) { g.beginPath(); g.arc(x, y, 4.5, 0, Math.PI * 2); g.fillStyle = '#2563eb'; g.fill(); }
+  g.fillStyle = '#1e293b'; g.font = '16px Arial'; g.fillText(t, x + 18, y + 6);
+}
+radio(52, 320, false, 'Yes'); radio(132, 320, true, 'No');
+function checkbox(x, y, on, t) {
+  g.fillStyle = '#fff'; g.fillRect(x, y, 18, 18); g.strokeStyle = '#475569'; g.lineWidth = 2; g.strokeRect(x, y, 18, 18);
+  if (on) { g.strokeStyle = '#2563eb'; g.lineWidth = 3; g.beginPath(); g.moveTo(x + 4, y + 9); g.lineTo(x + 8, y + 14); g.lineTo(x + 15, y + 4); g.stroke(); }
+  g.fillStyle = '#1e293b'; g.font = '16px Arial'; g.fillText(t, x + 28, y + 15);
+}
+checkbox(43, 370, false, 'I agree to the terms'); checkbox(43, 405, true, 'Email me updates');
+g.fillStyle = '#2563eb'; g.beginPath(); g.roundRect ? g.roundRect(40, 470, 160, 44, 6) : g.rect(40, 470, 160, 44); g.fill();
+g.fillStyle = '#ffffff'; g.font = 'bold 17px Arial'; g.fillText('Get a quote', 72, 498);
+g.strokeStyle = '#2563eb'; g.lineWidth = 2; g.strokeRect(230, 471, 120, 42); g.fillStyle = '#2563eb'; g.font = 'bold 16px Arial'; g.fillText('Cancel', 262, 498);
+</script>
+</body></html>

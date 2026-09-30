@@ -1,0 +1,364 @@
+{
+  "name": "pie-workers-comp",
+  "description": "Pie Insurance partner portal: Workers' Comp quote. Fills Business Info, Workforce Details, Insurance History, Eligibility, Customize Policy and Review Submission; the final submit (which produces the quote) is held back unless --allow-submit.",
+  "credentials": {
+    "file": "credentials.json",
+    "key": "pieinsurance"
+  },
+  "timezone_from_state": true,
+  "default_answer": "No",
+  "all_questions_required": true,
+  "steps": [
+    {
+      "do": "goto",
+      "url": "https://partner.pieinsurance.com/sign-in"
+    },
+    {
+      "do": "fill_secret",
+      "question": "^email address$",
+      "key": "username"
+    },
+    {
+      "do": "fill_secret",
+      "question": "^password$",
+      "key": "password"
+    },
+    {
+      "do": "click",
+      "action": "^sign in$"
+    },
+    {
+      "do": "wait",
+      "url_not": "/sign-in",
+      "timeout": 40
+    },
+    {
+      "do": "wait",
+      "action": "^get a quote$",
+      "timeout": 60
+    },
+    {
+      "do": "click",
+      "action": "^get a quote$",
+      "id": "new_quote"
+    },
+    {
+      "do": "wait",
+      "url": "/work-comp/business-info",
+      "timeout": 30,
+      "id": "new_quote_wait"
+    },
+    {
+      "do": "form_loop",
+      "next": "^next$",
+      "until_url": "/work-comp/eligibility",
+      "max_pages": 5,
+      "dismiss": "^close$"
+    },
+    {
+      "do": "answer_page"
+    },
+    {
+      "do": "click",
+      "action": "^next$"
+    },
+    {
+      "do": "wait",
+      "url": "/work-comp/customize-policy",
+      "timeout": 120
+    },
+    {
+      "do": "answer_page"
+    },
+    {
+      "do": "click",
+      "action": "^review submission$"
+    },
+    {
+      "do": "wait",
+      "url": "/work-comp/review-submission",
+      "timeout": 60
+    }
+  ],
+  "rules": [
+    {
+      "match": "^agency / program$",
+      "skip": true
+    },
+    {
+      "match": "^policy effective date$",
+      "value": "mdy(effective_date)"
+    },
+    {
+      "match": "^business zip code$",
+      "value": "zip_code"
+    },
+    {
+      "match": "^legal business name$",
+      "value": "business_name"
+    },
+    {
+      "match": "^doing business as",
+      "value": "dba_names[0] if dba_names else None"
+    },
+    {
+      "match": "^legal entity type$",
+      "value": "ENTITY_TYPES.get(corporation_type, 'Other')"
+    },
+    {
+      "match": "^fein$",
+      "value": "fein"
+    },
+    {
+      "match": "target or incumbent premium",
+      "skip": true
+    },
+    {
+      "match": "multiple locations",
+      "value": "yesno(multiple_locations)"
+    },
+    {
+      "match": "owners or officers be included",
+      "value": "yesno(include_owners_officers)"
+    },
+    {
+      "match": "^class code \\(row 1\\)$",
+      "value": "nth(wc_classes, 0, 'code')",
+      "search": "WC_CLASS_SEARCH.get(nth(wc_classes, 0, 'code'), nth(wc_classes, 0, 'code'))"
+    },
+    {
+      "match": "^full-time employees \\(row 1\\)$",
+      "value": "nth(wc_classes, 0, 'full_time')"
+    },
+    {
+      "match": "^part-time employees \\(row 1\\)$",
+      "value": "nth(wc_classes, 0, 'part_time')"
+    },
+    {
+      "match": "^payroll \\(row 1\\)$",
+      "value": "nth(wc_classes, 0, 'payroll')"
+    },
+    {
+      "match": "^class code \\(row 2\\)$",
+      "value": "nth(wc_classes, 1, 'code')",
+      "search": "WC_CLASS_SEARCH.get(nth(wc_classes, 1, 'code'), nth(wc_classes, 1, 'code'))"
+    },
+    {
+      "match": "^full-time employees \\(row 2\\)$",
+      "value": "nth(wc_classes, 1, 'full_time')"
+    },
+    {
+      "match": "^part-time employees \\(row 2\\)$",
+      "value": "nth(wc_classes, 1, 'part_time')"
+    },
+    {
+      "match": "^payroll \\(row 2\\)$",
+      "value": "nth(wc_classes, 1, 'payroll')"
+    },
+    {
+      "match": "^class code \\(row 3\\)$",
+      "value": "nth(wc_classes, 2, 'code')",
+      "search": "WC_CLASS_SEARCH.get(nth(wc_classes, 2, 'code'), nth(wc_classes, 2, 'code'))"
+    },
+    {
+      "match": "^full-time employees \\(row 3\\)$",
+      "value": "nth(wc_classes, 2, 'full_time')"
+    },
+    {
+      "match": "^part-time employees \\(row 3\\)$",
+      "value": "nth(wc_classes, 2, 'part_time')"
+    },
+    {
+      "match": "^payroll \\(row 3\\)$",
+      "value": "nth(wc_classes, 2, 'payroll')"
+    },
+    {
+      "match": "e-mod",
+      "skip": true
+    },
+    {
+      "match": "^current coverage status$",
+      "value": "COVERAGE_STATUS[prior_coverage_status]"
+    },
+    {
+      "match": "at least one employee",
+      "value": "EMPLOYEE_YEARS[min(years_with_employees, 4)]"
+    },
+    {
+      "match": "years of prior coverage",
+      "value": "'More than 3 years' if prior_coverage_years > 3 else ('Up to 1 year' if prior_coverage_years <= 1 else str(prior_coverage_years) + ' years')"
+    },
+    {
+      "match": "coverage lapse in any of the prior",
+      "value": "yesno(prior_coverage_lapse)"
+    },
+    {
+      "match": "claims or work-related injuries",
+      "value": "yesno(wc_claims_count > 0)"
+    },
+    {
+      "match": "1099 employees, cash workers, or subcontractors",
+      "value": "yesno(uses_subcontractors)"
+    },
+    {
+      "match": "high-voltage work",
+      "value": "yesno(high_voltage_work)"
+    },
+    {
+      "match": "telephone/electrical poles or towers",
+      "value": "yesno(pole_or_tower_work)"
+    },
+    {
+      "match": "install generators or perform rigging",
+      "value": "yesno(generator_or_rigging_work)"
+    },
+    {
+      "match": "maximum depth .* below ground",
+      "value": "max_depth_below_ground_ft"
+    },
+    {
+      "match": "maximum height .* above ground",
+      "value": "max_height_above_ground_ft"
+    },
+    {
+      "match": "follow osha guidelines",
+      "value": "yesno(follows_osha)"
+    },
+    {
+      "match": "lift something .* more than 50 ?lbs",
+      "value": "yesno(lifts_over_50lbs)"
+    },
+    {
+      "match": "maximum weight employees lift",
+      "value": "max_lift_lbs"
+    },
+    {
+      "match": "safety devices .* when lifting",
+      "value": "lifting_safety_devices"
+    },
+    {
+      "match": "operations or exposure outside the united states",
+      "value": "yesno(operations_outside_us)"
+    },
+    {
+      "match": "clerical workers or salespersons perform",
+      "value": "yesno(clerical_do_field_work)"
+    },
+    {
+      "match": "staffing company|employee leasing company|\\bpeo\\b",
+      "value": "yesno(staffing_peo_or_leasing)"
+    },
+    {
+      "match": "work from home",
+      "value": "yesno(employees_work_from_home)"
+    },
+    {
+      "match": "employers.? liability limits",
+      "value": "' / '.join(short_money(el_limits[k]) for k in ('each_accident', 'disease_policy', 'disease_each_employee'))"
+    },
+    {
+      "match": "blanket waiver",
+      "value": "yesno(blanket_waiver)"
+    },
+    {
+      "match": "^description of business operations",
+      "value": "description_of_operations"
+    },
+    {
+      "match": "employees that drive more than 10%",
+      "value": "yesno(employees_drive_over_10pct)"
+    },
+    {
+      "match": "different legal name or legal entity",
+      "value": "yesno(prior_legal_name_5yr)"
+    },
+    {
+      "match": "asbestos, lead, or mold",
+      "value": "yesno(hazardous_exposures)"
+    },
+    {
+      "match": "operations after 2 ?am",
+      "value": "yesno(operations_after_2am)"
+    },
+    {
+      "match": "live entertainment",
+      "value": "yesno('live_entertainment' in premises_activities)"
+    },
+    {
+      "match": "bouncers or security guards",
+      "value": "yesno(employs_bouncers_or_security)"
+    },
+    {
+      "match": "off-premise catering or food truck",
+      "value": "yesno('offsite_catering' in premises_activities or 'food_truck' in premises_activities)"
+    }
+  ],
+  "constants": {
+    "ENTITY_TYPES": {
+      "llc": "Limited Liability Company",
+      "corporation": "Corporation",
+      "corp": "Corporation",
+      "partnership": "Partnership",
+      "sole_proprietor": "Sole Proprietorship",
+      "individual": "Sole Proprietorship"
+    },
+    "COVERAGE_STATUS": {
+      "coverage_in_force": "Coverage In Force",
+      "current_lapse": "Current Lapse",
+      "new_venture_no_prior": "New Venture / No Prior"
+    },
+    "EMPLOYEE_YEARS": [
+      "The business hasn’t hired employees",
+      "Up to 1 year",
+      "2 years",
+      "3 years",
+      "More than 3 years"
+    ],
+    "WC_CLASS_SEARCH": {
+      "9079": "Restaurant",
+      "9080": "Restaurant",
+      "9082": "Restaurant",
+      "9083": "Restaurant",
+      "5190": "Electrical",
+      "5140": "Electrical",
+      "2003": "Bakery",
+      "8810": "Clerical"
+    }
+  },
+  "truth_note": "Reads the fact library (facts/). Every value is a neutral fact; this file turns facts into Pie's wording.",
+  "resume": {
+    "why": "Pie saves a draft once Business Info is submitted; reopening it avoids leaving another draft on the live dashboard.",
+    "draft_exists_when_url": "/work-comp/(workforce-details|insurance-history|eligibility|customize-policy|review-submission)",
+    "replace_steps": [
+      "new_quote",
+      "new_quote_wait"
+    ],
+    "steps": [
+      {
+        "do": "wait",
+        "action_expr": "'^.*' + re_escape(business_name) + ' .*Draft$'",
+        "timeout": 60
+      },
+      {
+        "do": "click",
+        "action_expr": "'^.*' + re_escape(business_name) + ' .*Draft$'"
+      },
+      {
+        "do": "wait",
+        "url": "/work-comp/",
+        "timeout": 40
+      },
+      {
+        "do": "click",
+        "action": "^business info$",
+        "optional": true
+      },
+      {
+        "do": "wait",
+        "url": "/work-comp/business-info",
+        "timeout": 30
+      }
+    ],
+    "max_attempts": 2
+  }
+}
