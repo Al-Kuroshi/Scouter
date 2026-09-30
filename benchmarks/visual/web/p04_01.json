@@ -1,0 +1,345 @@
+{
+ "url": "https://demoqa.com/automation-practice-form",
+ "truth": [
+  {
+   "kind": "link",
+   "box": [
+    60,
+    77,
+    173,
+    126
+   ],
+   "label": "Practice Form",
+   "alts": [
+    "Forms"
+   ],
+   "tag": "a",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "text_field",
+   "box": [
+    417,
+    7,
+    637,
+    45
+   ],
+   "label": "First Name",
+   "alts": [
+    "First Name",
+    "Name"
+   ],
+   "tag": "input",
+   "type": "text",
+   "checked": false
+  },
+  {
+   "kind": "text_field",
+   "box": [
+    722,
+    7,
+    942,
+    45
+   ],
+   "label": "Last Name",
+   "alts": [
+    "Last Name",
+    "Name"
+   ],
+   "tag": "input",
+   "type": "text",
+   "checked": false
+  },
+  {
+   "kind": "text_field",
+   "box": [
+    417,
+    53,
+    942,
+    91
+   ],
+   "label": "name@example.com",
+   "alts": [
+    "name@example.com",
+    "Email"
+   ],
+   "tag": "input",
+   "type": "text",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "box": [
+    417,
+    103,
+    433,
+    119
+   ],
+   "label": "Male",
+   "alts": [
+    "Gender"
+   ],
+   "tag": "input",
+   "type": "radio",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "box": [
+    495,
+    103,
+    511,
+    119
+   ],
+   "label": "Female",
+   "alts": [
+    "Male"
+   ],
+   "tag": "input",
+   "type": "radio",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "box": [
+    593,
+    103,
+    609,
+    119
+   ],
+   "label": "Other",
+   "alts": [
+    "Female"
+   ],
+   "tag": "input",
+   "type": "radio",
+   "checked": false
+  },
+  {
+   "kind": "text_field",
+   "box": [
+    417,
+    133,
+    942,
+    171
+   ],
+   "label": "Mobile Number",
+   "alts": [
+    "Mobile Number",
+    "Mobile(10 Digits)"
+   ],
+   "tag": "input",
+   "type": "text",
+   "checked": false
+  },
+  {
+   "kind": "text_field",
+   "box": [
+    417,
+    179,
+    643,
+    217
+   ],
+   "label": "",
+   "alts": [
+    "Date of Birth"
+   ],
+   "tag": "input",
+   "type": "text",
+   "checked": false
+  },
+  {
+   "kind": "dropdown",
+   "box": [
+    428,
+    232,
+    433,
+    256
+   ],
+   "label": "",
+   "alts": [],
+   "tag": "input",
+   "type": "text",
+   "checked": false
+  },
+  {
+   "kind": "checkbox",
+   "box": [
+    417,
+    278,
+    433,
+    294
+   ],
+   "label": "Sports",
+   "alts": [
+    "Hobbies"
+   ],
+   "tag": "input",
+   "type": "checkbox",
+   "checked": false
+  },
+  {
+   "kind": "checkbox",
+   "box": [
+    508,
+    278,
+    524,
+    294
+   ],
+   "label": "Reading",
+   "alts": [
+    "Sports"
+   ],
+   "tag": "input",
+   "type": "checkbox",
+   "checked": false
+  },
+  {
+   "kind": "checkbox",
+   "box": [
+    613,
+    278,
+    629,
+    294
+   ],
+   "label": "Music",
+   "alts": [
+    "Reading"
+   ],
+   "tag": "input",
+   "type": "checkbox",
+   "checked": false
+  },
+  {
+   "kind": "button",
+   "box": [
+    417,
+    310,
+    942,
+    348
+   ],
+   "label": "",
+   "alts": [
+    "Picture"
+   ],
+   "tag": "input",
+   "type": "file",
+   "checked": false
+  },
+  {
+   "kind": "text_field",
+   "box": [
+    417,
+    356,
+    942,
+    490
+   ],
+   "label": "Current Address",
+   "alts": [
+    "Current Address",
+    "Current Address"
+   ],
+   "tag": "textarea",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "dropdown",
+   "box": [
+    428,
+    505,
+    433,
+    529
+   ],
+   "label": "",
+   "alts": [
+    "Select State"
+   ],
+   "tag": "input",
+   "type": "text",
+   "checked": false
+  },
+  {
+   "kind": "button",
+   "box": [
+    844,
+    560,
+    926,
+    598
+   ],
+   "label": "Submit",
+   "alts": [
+    "State and City Select State Select City"
+   ],
+   "tag": "button",
+   "type": "submit",
+   "checked": false
+  },
+  {
+   "kind": "clickable",
+   "box": [
+    47,
+    -11,
+    206,
+    69
+   ],
+   "label": "Forms",
+   "alts": [],
+   "tag": "span",
+   "type": ""
+  },
+  {
+   "kind": "clickable",
+   "box": [
+    47,
+    149,
+    206,
+    229
+   ],
+   "label": "Alerts, Frame & Windows",
+   "alts": [],
+   "tag": "span",
+   "type": ""
+  },
+  {
+   "kind": "clickable",
+   "box": [
+    47,
+    237,
+    206,
+    317
+   ],
+   "label": "Widgets",
+   "alts": [],
+   "tag": "span",
+   "type": ""
+  },
+  {
+   "kind": "clickable",
+   "box": [
+    47,
+    325,
+    206,
+    405
+   ],
+   "label": "Interactions",
+   "alts": [],
+   "tag": "span",
+   "type": ""
+  },
+  {
+   "kind": "clickable",
+   "box": [
+    47,
+    413,
+    206,
+    493
+   ],
+   "label": "Book Store Application",
+   "alts": [],
+   "tag": "span",
+   "type": ""
+  }
+ ]
+}

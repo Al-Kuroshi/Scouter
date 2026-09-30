@@ -1,0 +1,12 @@
+# browser automation
+playwright>=1.54
+# images, OCR and shape detection (the visual fallback)
+numpy>=2.0
+pillow>=10.1
+opencv-python>=4.10
+rapidocr>=3.4
+onnxruntime>=1.20
+# OpenRouter client (LLM agent, AI answerer)
+requests>=2.31
+# optional: Claude as the AI answerer backend (apps/insurance --ai-fallback api)
+anthropic>=1.0

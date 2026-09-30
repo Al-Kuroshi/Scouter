@@ -1,0 +1,19 @@
+{
+ "url": "https://smartchoice.pk/insurance/travel",
+ "truth": [
+  {
+   "kind": "link",
+   "box": [
+    1207,
+    729,
+    1257,
+    779
+   ],
+   "label": "",
+   "alts": [],
+   "tag": "a",
+   "type": "",
+   "checked": false
+  }
+ ]
+}

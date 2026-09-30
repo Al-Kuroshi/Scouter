@@ -1,0 +1,457 @@
+{
+  "name": "pathpoint_auto",
+  "description": "Written by recipe_writer from 5 run(s): 20260929-223406_blank (morning_fork), 20260929-225635_blank (harborline_electric), 20260927-165116_blank (lantern_street), 20260927-165734_blank (riverbend_coffee), 20260927-171403_blank (blue_heron)",
+  "credentials": {
+    "file": "credentials.json",
+    "key": "pathpoint"
+  },
+  "timezone_from_state": true,
+  "default_answer": "No",
+  "steps": [
+    {
+      "do": "goto",
+      "url": "https://demo.pathpoint.dev/login"
+    },
+    {
+      "do": "fill_secret",
+      "question": "^email$",
+      "key": "username"
+    },
+    {
+      "do": "fill_secret",
+      "question": "^password$",
+      "key": "password"
+    },
+    {
+      "do": "wait",
+      "action": "^sign\\ in$",
+      "timeout": 60
+    },
+    {
+      "do": "click",
+      "action": "^sign\\ in$"
+    },
+    {
+      "do": "wait",
+      "url_not": "/login",
+      "timeout": 60
+    },
+    {
+      "do": "flow_loop",
+      "until_url": "/review",
+      "advance": "^(enter|next|start\\ submission)$",
+      "advance_by_page": {
+        "/guidance": "^(enter|next|start\\ submission)$",
+        "/classOfBusiness": "^(next)$",
+        "/generalInformation": "^(next)$",
+        "/eligibility": "^(next)$",
+        "/exposures": "^(next)$",
+        "/coverageDetails": "^(next)$",
+        "/review": "^(review)$",
+        "/subcontractors": "^(next)$"
+      },
+      "dismiss": "^(got\\ it|no\\ thanks)$",
+      "dismiss_generic": "^(got it|no thanks|(close|dismiss|hide)\\b.*|skip( for now)?|ok|okay|accept( all)?( cookies)?|not now|later|x|×)$",
+      "wait_while": "analyzing|processing|hold tight|loading|please wait|one moment",
+      "timeout": 900
+    },
+    {
+      "do": "check_no_warnings"
+    },
+    {
+      "do": "wait",
+      "action": "^submit$",
+      "timeout": 60
+    },
+    {
+      "do": "click",
+      "action": "^submit$",
+      "final": true
+    }
+  ],
+  "rules": [
+    {
+      "match": "^i\\ don't\\ have\\ a\\ target\\ premium\\ in\\ mind\\.$",
+      "value": "True"
+    },
+    {
+      "match": "^requested\\ policy\\ period\\ —\\ mm/dd/yyyy$",
+      "values": [
+        "effective_date",
+        "add_years(effective_date, 1)"
+      ]
+    },
+    {
+      "match": "^approximate\\ portion\\ of\\ overall\\ work\\ that\\ is\\ residential\\ \\(versus\\ commercial\\):$",
+      "value": "residential_work_pct"
+    },
+    {
+      "match": "^are\\ any\\ renovations\\ taking\\ place,\\ is\\ there\\ any\\ unrepaired\\ property\\ damage\\ of\\ any\\ kind,\\ or\\ does\\ the\\ applicant\\ rent\\ equipment\\ or\\ property\\ to\\ others\\?$",
+      "value": "yesno(renovations_or_unrepaired_damage)"
+    },
+    {
+      "match": "^are\\ there\\ any\\ amusement\\ devices\\ other\\ than\\ electronic\\ games\\ at\\ the\\ establishment\\ including\\ but\\ not\\ limited\\ to:\\ darts\\ stationary\\ video\\ games\\ shuffleboard\\ pool\\ table\\?$",
+      "value": "yesno(amusement_devices_on_premises)"
+    },
+    {
+      "match": "^does\\ any\\ establishment\\ have\\ commercial\\ cooking\\ equipment\\ without\\ ul300\\ ansul\\ fire\\ extinguishing\\ system\\?$",
+      "value": "yesno(unprotected_cooking_equipment)"
+    },
+    {
+      "match": "^does\\ any\\ location\\ have\\ any\\ of\\ the\\ following:\\ aluminum\\ wiring,\\ pigtailed\\ wiring\\ or\\ knob\\ and\\ tube\\ wiring\\ fuse\\-based\\ electrical\\ systems\\ /\\ fuses\\ present\\ electrical\\ system\\ is\\ less\\ than\\ 100\\ amp\\ service\\ chal$",
+      "value": "yesno(electrical_hazards_present)"
+    },
+    {
+      "match": "^does\\ raw\\ food\\ comprise\\ more\\ than\\ half\\ of\\ receipts\\?$",
+      "value": "yesno(raw_food_over_half_receipts)"
+    },
+    {
+      "match": "^does\\ the\\ applicant\\ do\\ any\\ industrial\\ work\\?$",
+      "value": "yesno(industrial_work)"
+    },
+    {
+      "match": "^does\\ the\\ applicant\\ have\\ a\\ separate\\ liquor\\ liability\\ policy\\ in\\ place\\?$",
+      "value": "yesno(has_liquor_liability_policy)"
+    },
+    {
+      "match": "^does\\ the\\ applicant\\ have\\ at\\ least\\ three\\ \\(3\\)\\ years\\ of\\ experience\\ in\\ the\\ trades\\ they\\ perform\\ work\\ in\\?$",
+      "value": "yesno(owner_years_experience >= 3)"
+    },
+    {
+      "match": "^does\\ the\\ applicant\\ lease\\ out\\ any\\ mobile\\ equipment\\ to\\ others,\\ with\\ or\\ without\\ operators\\?$",
+      "value": "yesno(leases_mobile_equipment)"
+    },
+    {
+      "match": "^does\\ the\\ applicant\\ operate\\ any\\ mobile\\ equipment\\ on\\ streets\\ or\\ roads\\?$",
+      "value": "yesno(mobile_equipment_on_roads)"
+    },
+    {
+      "match": "^does\\ the\\ applicant\\ own\\ any\\ real\\ estate\\ development\\ property\\?$",
+      "value": "yesno(owns_development_property)"
+    },
+    {
+      "match": "^does\\ the\\ applicant\\ perform\\ any\\ fireproofing\\ work\\ or\\ application\\ of\\ fireproofing\\ or\\ fire\\ retardant\\ materials\\?$",
+      "value": "yesno(fireproofing_work)"
+    },
+    {
+      "match": "^does\\ the\\ applicant\\ perform\\ any\\ installation\\ of\\ machinery\\ or\\ equipment\\?$",
+      "value": "yesno(machinery_installation)"
+    },
+    {
+      "match": "^does\\ the\\ applicant\\ perform\\ any\\ new\\ residential\\ construction\\ work\\?$",
+      "value": "yesno(new_residential_construction)"
+    },
+    {
+      "match": "^does\\ the\\ applicant\\ perform\\ any\\ structural\\ work\\?$",
+      "value": "yesno(structural_work)"
+    },
+    {
+      "match": "^does\\ the\\ applicant\\ perform\\ any\\ wiring\\ work\\ within\\ machinery\\?$",
+      "value": "yesno(machinery_wiring)"
+    },
+    {
+      "match": "^does\\ the\\ applicant\\ perform\\ any\\ work\\ on\\ farms\\ or\\ agricultural\\ premises\\?$",
+      "value": "yesno(farm_work)"
+    },
+    {
+      "match": "^does\\ the\\ applicant\\ perform\\ any\\ work\\ on\\ or\\ near\\ streets,\\ roads,\\ bridges,\\ overpasses\\ or\\ elevated\\ highways\\?$",
+      "value": "yesno(road_or_bridge_work)"
+    },
+    {
+      "match": "^does\\ the\\ applicant\\ perform\\ any\\ work\\ on\\ the\\ conversion\\ of\\ a\\ building\\ to\\ townhomes\\ or\\ residential\\ condominiums\\?$",
+      "value": "yesno(condo_conversion_work)"
+    },
+    {
+      "match": "^does\\ the\\ applicant\\ perform\\ commercial\\ work\\ only\\?$",
+      "value": "yesno(commercial_work_only)"
+    },
+    {
+      "match": "^does\\ the\\ applicant\\ work\\ on\\ landfills\\ or\\ land\\ that\\ was\\ previously\\ designated\\ as\\ contaminated\\?$",
+      "value": "yesno(contaminated_land_work)"
+    },
+    {
+      "match": "^does\\ the\\ applicant's\\ operations\\ involve\\ high\\ hazard\\ exposures\\ such\\ as\\ medical\\ facilities,\\ military\\ facilities,\\ power\\ plants,\\ emergency\\ response\\ centers,\\ life\\ support,\\ power\\ or\\ chemical\\ facilities\\ and/$",
+      "value": "yesno(high_hazard_exposures)"
+    },
+    {
+      "match": "^does\\ the\\ establishment\\ allow\\ or\\ keep\\ any\\ guns\\ or\\ firearms\\ on\\ the\\ premises\\?$",
+      "value": "yesno(firearms_on_premises)"
+    },
+    {
+      "match": "^does\\ the\\ establishment\\ have\\ an\\ average\\ age\\ of\\ clientele\\ under\\ 25\\ or\\ cater\\ to\\ college\\ students\\?$",
+      "value": "yesno(clientele_under_25)"
+    },
+    {
+      "match": "^does\\ the\\ establishment\\ have\\ any\\ armed\\ guards,\\ bouncers,\\ armed\\ security,\\ or\\ parking\\ lot\\ control\\?$",
+      "value": "yesno(employs_bouncers_or_security)"
+    },
+    {
+      "match": "^does\\ the\\ establishment\\ host\\ special\\ events\\ on\\ premises\\?$",
+      "value": "yesno(hosts_special_events)"
+    },
+    {
+      "match": "^does\\ the\\ establishment\\ operate\\ as\\ or\\ turn\\ into:\\ nightclub\\ gentleman's\\ club\\ discotheque\\ lounges\\ cabarets\\ \\(host/hostess\\ bars\\)\\ and/or\\ exotic\\ dancing\\ or\\ strip\\ clubs\\ or\\ other\\ similar\\ venue$",
+      "value": "yesno(operates_as_nightclub_or_adult_venue)"
+    },
+    {
+      "match": "^does\\ the\\ establishment\\ usually\\ begin\\ service\\ after\\ 6pm\\?$",
+      "value": "yesno(service_begins_after_6pm)"
+    },
+    {
+      "match": "^does\\ the\\ insured\\ provide\\ a\\ hold\\ harmless\\ agreement\\ in\\ favor\\ of\\ any\\ private\\ security\\ company,\\ or\\ any\\ type\\ of\\ municipal\\ police\\ department,\\ county\\ sheriff\\ agency,\\ or\\ other\\ public\\ entity\\ law\\ enforcement\\ a$",
+      "value": "yesno(hold_harmless_for_security)"
+    },
+    {
+      "match": "^is\\ more\\ than\\ 50%\\ of\\ the\\ establishment's\\ receipts\\ from\\ liquor\\?$",
+      "value": "yesno(alcohol_sale_pct > 50)"
+    },
+    {
+      "match": "^is\\ the\\ establishment\\ ever\\ open\\ after\\ the\\ state\\ mandated\\ closing\\ time\\?$",
+      "value": "yesno(open_after_mandated_closing)"
+    },
+    {
+      "match": "^is\\ the\\ establishment\\ open\\ after\\ 2\\ a\\.m\\.\\ or\\ open\\ 24\\ hours\\?$",
+      "value": "yesno(operations_after_2am)"
+    },
+    {
+      "match": "^is\\ there\\ any\\ patron\\ participation\\ in\\ contests\\ such\\ as\\ or\\ with\\ recreational\\ devices\\ including\\ but\\ not\\ limited\\ to:\\ mechanical\\ bulls\\ wet\\ t\\-shirt\\ contests\\ mud\\ wrestling\\ tough\\ man\\ competitions\\ mosh\\ pits\\ st$",
+      "value": "yesno(patron_participation_contests)"
+    },
+    {
+      "match": "^none\\ of\\ the\\ above$",
+      "values": [
+        "True",
+        "True",
+        "True",
+        "True"
+      ]
+    },
+    {
+      "match": "^what\\ is\\ the\\ maximum\\ number\\ of\\ stories\\ the\\ applicant\\ performs\\ exterior\\ work\\?$",
+      "value": "max_exterior_stories"
+    },
+    {
+      "match": "^alcohol\\ sales$",
+      "value": "alcohol_sales"
+    },
+    {
+      "match": "^food\\ sales$",
+      "value": "food_sales"
+    },
+    {
+      "match": "^state$",
+      "value": "state"
+    },
+    {
+      "match": "^does\\ the\\ applicant\\ have\\ a\\ website\\ or\\ online\\ business\\ listing\\ \\(facebook,\\ yelp,\\ google,\\ etc\\)\\?$",
+      "value": "yesno(bool(business_website))"
+    },
+    {
+      "match": "^does\\ the\\ applicant\\ operate\\ any\\ other\\ businesses\\ besides\\ this\\ one\\?$",
+      "value": "yesno(operates_other_businesses)"
+    },
+    {
+      "match": "^employee\\ payroll$",
+      "value": "total_payroll"
+    },
+    {
+      "match": "^has\\ the\\ applicant\\ been\\ in\\ business\\ more\\ than\\ 12\\ months\\ with\\ no\\ prior\\ insurance\\ coverage\\ or\\ a\\ lapse\\ in\\ coverage\\?$",
+      "value": "yesno(coverage_gap_over_12_months)"
+    },
+    {
+      "match": "^has\\ the\\ applicant\\ been\\ in\\ business\\ more\\ than\\ 12\\ months\\ with\\ no\\ prior\\ insurance\\ coverage\\?$",
+      "value": "yesno(coverage_gap_over_12_months)"
+    },
+    {
+      "match": "^has\\ the\\ applicant\\ declared\\ bankruptcy\\ in\\ the\\ past\\ five\\ \\(5\\)\\ years\\?$",
+      "value": "yesno(declared_bankruptcy_5yr)"
+    },
+    {
+      "match": "^has\\ the\\ applicant\\ had\\ any\\ general\\ liability\\ losses\\ in\\ the\\ last\\ five\\ \\(5\\)\\ years\\?$",
+      "value": "yesno(gl_claims_5yr_count > 0)"
+    },
+    {
+      "match": "^has\\ the\\ applicant\\ had\\ prior\\ coverage\\ canceled\\ or\\ non\\-renewed\\?$",
+      "value": "yesno(prior_coverage_canceled)"
+    },
+    {
+      "match": "^in\\ what\\ states\\ does\\ the\\ applicant\\ have\\ operations\\?$",
+      "value": "state"
+    },
+    {
+      "match": "^in\\ what\\ year\\ was\\ the\\ applicant's\\ business\\ founded\\?$",
+      "value": "business_start_year"
+    },
+    {
+      "match": "^insured\\ dba\\ \\(if\\ applicable\\)$",
+      "value": "nth(dba_names, 0)"
+    },
+    {
+      "match": "^insured\\ entity\\ type$",
+      "value": "MAP_CORPORATION_TYPE.get(str(corporation_type))"
+    },
+    {
+      "match": "^is\\ the\\ applicant\\ licensed\\ for\\ all\\ work\\ performed\\?$",
+      "value": "yesno(licensed_for_all_work)"
+    },
+    {
+      "match": "^please\\ describe\\ the\\ applicant's\\ business\\ operations$",
+      "value": "description_of_operations"
+    },
+    {
+      "match": "^please\\ provide\\ the\\ applicant's\\ website$",
+      "value": "business_website"
+    },
+    {
+      "match": "^projected\\ annual\\ revenue\\ for\\ next\\ 12\\ months$",
+      "value": "annual_revenue"
+    },
+    {
+      "match": "^state$",
+      "value": "state"
+    },
+    {
+      "match": "^total\\ number\\ of\\ full\\ time\\ employees\\ \\(not\\ including\\ owners\\)$",
+      "value": "total_full_time"
+    },
+    {
+      "match": "^total\\ number\\ of\\ part\\ time\\ employees\\ \\(not\\ including\\ owners\\)$",
+      "value": "total_part_time"
+    },
+    {
+      "match": "^choose\\ your\\ needed\\ coverage\\ step\\ 2\\ of\\ 3\\ select\\ from\\ the\\ coverage\\ types\\ available\\ for\\ your\\ client’s\\ business\\.$",
+      "value": "'General Liability'"
+    },
+    {
+      "match": "^general\\ liability\\ options\\ these\\ business\\ types\\ support\\ general\\ liability\\ as\\ a\\ standalone\\ line\\.$",
+      "value": "MAP_BUSINESS_CATEGORY.get(str(business_category))"
+    },
+    {
+      "match": "^what’s\\ the\\ name\\ of\\ the\\ company\\ or\\ business\\ you\\ want\\ to\\ insure\\?$",
+      "value": "business_name"
+    },
+    {
+      "match": "^what’s\\ the\\ primary\\ business\\ or\\ location\\ address\\?\\ for\\ multi\\-property\\ risks,\\ you’ll\\ be\\ able\\ to\\ add\\ more\\ properties\\ during\\ the\\ submission\\.$",
+      "value": "address_line",
+      "context": [
+        "city",
+        "state",
+        "zip_code"
+      ]
+    },
+    {
+      "match": "^what’s\\ the\\ primary\\ business\\ or\\ location\\ address\\?\\ for\\ multi\\-property\\ risks,\\ you’ll\\ be\\ able\\ to\\ add\\ more\\ properties\\ during\\ the\\ submission\\.\\ —\\ city$",
+      "value": "city"
+    },
+    {
+      "match": "^what’s\\ the\\ primary\\ business\\ or\\ location\\ address\\?\\ for\\ multi\\-property\\ risks,\\ you’ll\\ be\\ able\\ to\\ add\\ more\\ properties\\ during\\ the\\ submission\\.\\ —\\ co$",
+      "value": "state"
+    },
+    {
+      "match": "^what’s\\ the\\ primary\\ business\\ or\\ location\\ address\\?\\ for\\ multi\\-property\\ risks,\\ you’ll\\ be\\ able\\ to\\ add\\ more\\ properties\\ during\\ the\\ submission\\.\\ —\\ ny$",
+      "value": "state"
+    },
+    {
+      "match": "^what’s\\ the\\ primary\\ business\\ or\\ location\\ address\\?\\ for\\ multi\\-property\\ risks,\\ you’ll\\ be\\ able\\ to\\ add\\ more\\ properties\\ during\\ the\\ submission\\.\\ —\\ or$",
+      "value": "state"
+    },
+    {
+      "match": "^what’s\\ the\\ primary\\ business\\ or\\ location\\ address\\?\\ for\\ multi\\-property\\ risks,\\ you’ll\\ be\\ able\\ to\\ add\\ more\\ properties\\ during\\ the\\ submission\\.\\ —\\ ut$",
+      "value": "state"
+    },
+    {
+      "match": "^what’s\\ the\\ primary\\ business\\ or\\ location\\ address\\?\\ for\\ multi\\-property\\ risks,\\ you’ll\\ be\\ able\\ to\\ add\\ more\\ properties\\ during\\ the\\ submission\\.\\ —\\ vt$",
+      "value": "state"
+    },
+    {
+      "match": "^what’s\\ the\\ primary\\ business\\ or\\ location\\ address\\?\\ for\\ multi\\-property\\ risks,\\ you’ll\\ be\\ able\\ to\\ add\\ more\\ properties\\ during\\ the\\ submission\\.\\ —\\ zip\\ code$",
+      "value": "zip_code"
+    },
+    {
+      "match": "^does\\ applicant\\ hire\\ subcontractors\\ to\\ work\\ on\\ their\\ behalf\\?$",
+      "value": "yesno(uses_subcontractors)"
+    }
+  ],
+  "cards": [
+    {
+      "options": ".+",
+      "when_url": "/classOfBusiness",
+      "value": "CARD_1_GL_CLASS_CODE.get(str(gl_class_code))",
+      "_note": "gl_class_code -> label; add entries as other businesses are explored"
+    },
+    {
+      "options": "^(less\\ than\\ 3\\ years|3\\-5\\ years|6\\ years\\ or\\ more)$",
+      "when_url": "/eligibility",
+      "value": "owner_years_experience",
+      "_note": "range option chosen by owner_years_experience"
+    }
+  ],
+  "constants": {
+    "MAP_CORPORATION_TYPE": {
+      "llc": "Limited Liability Company",
+      "corporation": "Corporation",
+      "sole_proprietor": "Individual"
+    },
+    "MAP_BUSINESS_CATEGORY": {
+      "restaurant": "Restaurants",
+      "contractor": "Contractors"
+    },
+    "CARD_1_GL_CLASS_CODE": {
+      "16910": "Restaurant - With Sale of Alcoholic Beverages <30% of Annual Receipts - Table Service",
+      "92478": "Electrical Work – Within Buildings",
+      "16901": "Restaurant - No Sale of Alcoholic Beverages - No Table Service, Seating"
+    }
+  },
+  "generated_from": {
+    "runs": [
+      {
+        "session": "output/sessions/20260929-223406_blank",
+        "business": "morning_fork"
+      },
+      {
+        "session": "output/sessions/20260929-225635_blank",
+        "business": "harborline_electric"
+      },
+      {
+        "session": "/home/daslaptop/OCR/scout/sessions/20260927-165116_blank",
+        "business": "lantern_street"
+      },
+      {
+        "session": "/home/daslaptop/OCR/scout/sessions/20260927-165734_blank",
+        "business": "riverbend_coffee"
+      },
+      {
+        "session": "/home/daslaptop/OCR/scout/sessions/20260927-171403_blank",
+        "business": "blue_heron"
+      }
+    ],
+    "written": "2026-09-30T00:35:33",
+    "how": {
+      "literal": 6,
+      "fact with the same value": 24,
+      "date from a fact": 1,
+      "fact (match 100)": 39,
+      "fact (match 100.0)": 2,
+      "fact (match 99.97)": 1,
+      "first item of a list fact": 1,
+      "table learned from the runs (match 109)": 1,
+      "table learned from the runs (match 111)": 1,
+      "card (table)": 1,
+      "card (range)": 1
+    }
+  },
+  "review": [
+    "literal (same in 5 run(s), not tied to a fact): \"I don't have a target premium in mind.\" = True",
+    "literal (same in 5 run(s), not tied to a fact): 'None of the above' = True",
+    "literal (same in 5 run(s), not tied to a fact): 'None of the above' = True",
+    "literal (same in 1 run(s), not tied to a fact): 'None of the above' = True",
+    "literal (same in 1 run(s), not tied to a fact): 'None of the above' = True",
+    "literal (same in 5 run(s), not tied to a fact): 'Choose your needed coverage Step 2 of 3 Select from the coverage types available' = 'General Liability'",
+    "a run could not confirm this answer: 'What’s the primary business or location address? For multi-property risks, you’l'",
+    "a run could not confirm this answer: 'What’s the primary business or location address? For multi-property risks, you’l'",
+    "a run could not confirm this answer: 'What’s the primary business or location address? For multi-property risks, you’l'",
+    "a run could not confirm this answer: 'What’s the primary business or location address? For multi-property risks, you’l'",
+    "a run could not confirm this answer: 'What’s the primary business or location address? For multi-property risks, you’l'",
+    "a run could not confirm this answer: 'What’s the primary business or location address? For multi-property risks, you’l'"
+  ]
+}

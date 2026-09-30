@@ -1,0 +1,1034 @@
+{
+  "_meta": {
+    "what": "Definitions of every applicant fact the recipes and the AI answerer can use. Facts are neutral: no carrier wording.",
+    "fields": "category, type (string|number|integer|boolean|date|enum|list|object), description, unit, values (enum), range, nullable, derived (expression over other facts), example_questions (carrier wordings this fact has answered; filled by question_set.py)",
+    "updated": "2026-09-27"
+  },
+  "facts": {
+    "business_category": {
+      "category": "classification",
+      "type": "enum",
+      "description": "Broad line of business used by carriers to route the application.",
+      "values": [
+        "restaurant",
+        "contractor",
+        "retail",
+        "services",
+        "manufacturing",
+        "lessors_risk",
+        "vacant",
+        "religious"
+      ],
+      "example_questions": [
+        "GENERAL LIABILITY OPTIONS These business types support General Liability as a standalone line.",
+        "None of the above"
+      ]
+    },
+    "gl_class_code": {
+      "category": "classification",
+      "type": "string",
+      "description": "ISO commercial general liability class code (5 digits), e.g. 16910 restaurant with alcohol <30% and table service.",
+      "example_questions": [
+        "Class of Business",
+        "What type of business is your applicant? Select all that apply. Descriptions are available for some classes by clicking on the corresponding class code.",
+        "What type of contractor is your applicant? Select all that apply. Descriptions are available for some classes by clicking on the corresponding class code.",
+        "What type of restaurant is your applicant? Select all that apply. Descriptions are available for some classes by clicking on the corresponding class code."
+      ]
+    },
+    "naics_code": {
+      "category": "classification",
+      "type": "string",
+      "description": "6-digit NAICS industry code."
+    },
+    "business_email": {
+      "category": "contact",
+      "type": "string",
+      "description": "Business contact email."
+    },
+    "business_phone": {
+      "category": "contact",
+      "type": "string",
+      "description": "Business phone, 10 digits."
+    },
+    "owner_name": {
+      "category": "contact",
+      "type": "string",
+      "description": "Name of the principal owner."
+    },
+    "commercial_work_only": {
+      "category": "contractor",
+      "type": "boolean",
+      "description": "Does the business do commercial work only?",
+      "example_questions": [
+        "Does the applicant perform commercial work only?"
+      ]
+    },
+    "condo_conversion_work": {
+      "category": "contractor",
+      "type": "boolean",
+      "description": "Any work converting buildings to townhomes or condominiums?",
+      "example_questions": [
+        "Does the applicant perform any work on the conversion of a building to townhomes or residential condominiums?"
+      ]
+    },
+    "contaminated_land_work": {
+      "category": "contractor",
+      "type": "boolean",
+      "description": "Any work on landfills or previously contaminated land?",
+      "example_questions": [
+        "Does the applicant work on landfills or land that was previously designated as contaminated?"
+      ]
+    },
+    "farm_work": {
+      "category": "contractor",
+      "type": "boolean",
+      "description": "Any work on farms or agricultural premises?",
+      "example_questions": [
+        "Does the applicant perform any work on farms or agricultural premises?"
+      ]
+    },
+    "fireproofing_work": {
+      "category": "contractor",
+      "type": "boolean",
+      "description": "Any fireproofing or fire-retardant application work?",
+      "example_questions": [
+        "Does the applicant perform any fireproofing work or application of fireproofing or fire retardant materials?"
+      ]
+    },
+    "generator_or_rigging_work": {
+      "category": "contractor",
+      "type": "boolean",
+      "description": "Do employees install generators or do rigging?",
+      "example_questions": [
+        "Do employees of the insured install generators or perform rigging work?"
+      ]
+    },
+    "high_hazard_exposures": {
+      "category": "contractor",
+      "type": "boolean",
+      "description": "Operations at high-hazard sites (medical/military facilities, power or chemical plants, emergency centres, life support)?",
+      "example_questions": [
+        "Does the applicant's operations involve high hazard exposures such as medical facilities, military facilities, power plants, emergency response centers, life support, power or chemical facilities and/"
+      ]
+    },
+    "high_voltage_work": {
+      "category": "contractor",
+      "type": "boolean",
+      "description": "Any high-voltage work (over 1,000 V AC / 1,500 V DC)?",
+      "example_questions": [
+        "Does the insured perform any high-voltage work? (greater than 1,000V AC or 1,500V DC)"
+      ]
+    },
+    "industrial_work": {
+      "category": "contractor",
+      "type": "boolean",
+      "description": "Any industrial work?",
+      "example_questions": [
+        "Does the applicant do any industrial work?"
+      ]
+    },
+    "leases_mobile_equipment": {
+      "category": "contractor",
+      "type": "boolean",
+      "description": "Does it lease mobile equipment to others?",
+      "example_questions": [
+        "Does the applicant lease out any mobile equipment to others, with or without operators?"
+      ]
+    },
+    "licensed_for_all_work": {
+      "category": "contractor",
+      "type": "boolean",
+      "description": "Is the business licensed for all work it performs?",
+      "example_questions": [
+        "Is the applicant licensed for all work performed?"
+      ]
+    },
+    "machinery_installation": {
+      "category": "contractor",
+      "type": "boolean",
+      "description": "Does it install machinery or equipment?",
+      "example_questions": [
+        "Does the applicant perform any installation of machinery or equipment?"
+      ]
+    },
+    "machinery_wiring": {
+      "category": "contractor",
+      "type": "boolean",
+      "description": "Any wiring work within machinery?",
+      "example_questions": [
+        "Does the applicant perform any wiring work within machinery?"
+      ]
+    },
+    "max_exterior_stories": {
+      "category": "contractor",
+      "type": "number",
+      "description": "Maximum number of stories at which exterior work is done.",
+      "unit": "stories",
+      "example_questions": [
+        "What is the maximum number of stories the applicant performs exterior work?"
+      ]
+    },
+    "mobile_equipment_on_roads": {
+      "category": "contractor",
+      "type": "boolean",
+      "description": "Does it operate mobile equipment on streets or roads?",
+      "example_questions": [
+        "Does the applicant operate any mobile equipment on streets or roads?"
+      ]
+    },
+    "new_residential_construction": {
+      "category": "contractor",
+      "type": "boolean",
+      "description": "Does it do new residential construction?",
+      "example_questions": [
+        "Does the applicant perform any new residential construction work?"
+      ]
+    },
+    "owns_development_property": {
+      "category": "contractor",
+      "type": "boolean",
+      "description": "Does it own real estate development property?",
+      "example_questions": [
+        "Does the applicant own any real estate development property?"
+      ]
+    },
+    "pole_or_tower_work": {
+      "category": "contractor",
+      "type": "boolean",
+      "description": "Any work running wires to or from utility poles or towers?",
+      "example_questions": [
+        "Do employees of the insured perform any work running wires to or from telephone/electrical poles or towers?"
+      ]
+    },
+    "residential_work_pct": {
+      "category": "contractor",
+      "type": "number",
+      "description": "Share of work that is residential (vs commercial).",
+      "unit": "percent",
+      "range": [
+        0,
+        100
+      ],
+      "example_questions": [
+        "Approximate portion of overall work that is residential (versus commercial):"
+      ]
+    },
+    "road_or_bridge_work": {
+      "category": "contractor",
+      "type": "boolean",
+      "description": "Any work on or near streets, roads, bridges or highways?",
+      "example_questions": [
+        "Does the applicant perform any work on or near streets, roads, bridges, overpasses or elevated highways?"
+      ]
+    },
+    "structural_work": {
+      "category": "contractor",
+      "type": "boolean",
+      "description": "Any structural work?",
+      "example_questions": [
+        "Does the applicant perform any structural work?"
+      ]
+    },
+    "alcohol_sale_pct": {
+      "category": "financials",
+      "type": "number",
+      "description": "Share of gross revenue from alcohol sales.",
+      "unit": "percent",
+      "range": [
+        0,
+        100
+      ],
+      "example_questions": [
+        "Is more than 50% of the establishment's receipts from liquor?"
+      ]
+    },
+    "alcohol_sales": {
+      "category": "financials",
+      "type": "number",
+      "description": "Annual alcohol sales, USD.",
+      "unit": "USD",
+      "derived": "round(annual_revenue * alcohol_sale_pct / 100)",
+      "example_questions": [
+        "Alcohol Sales"
+      ]
+    },
+    "annual_revenue": {
+      "category": "financials",
+      "type": "number",
+      "description": "Gross annual revenue (projected for the next 12 months), USD.",
+      "unit": "USD",
+      "example_questions": [
+        "Projected annual revenue for next 12 months"
+      ]
+    },
+    "food_sales": {
+      "category": "financials",
+      "type": "number",
+      "description": "Annual non-alcohol (food) sales, USD.",
+      "unit": "USD",
+      "derived": "annual_revenue - round(annual_revenue * alcohol_sale_pct / 100)",
+      "example_questions": [
+        "Food sales"
+      ]
+    },
+    "coverage_gap_over_12_months": {
+      "category": "history",
+      "type": "boolean",
+      "description": "In business more than 12 months with no prior coverage or with a lapse?",
+      "example_questions": [
+        "Has the applicant been in business more than 12 months with no prior insurance coverage or a lapse in coverage?",
+        "Has the applicant been in business more than 12 months with no prior insurance coverage?"
+      ]
+    },
+    "declared_bankruptcy_5yr": {
+      "category": "history",
+      "type": "boolean",
+      "description": "Has the business declared bankruptcy in the past 5 years?",
+      "example_questions": [
+        "Has the applicant declared bankruptcy in the past five (5) years?"
+      ]
+    },
+    "gl_claims": {
+      "category": "history",
+      "type": "list",
+      "description": "General liability claims/losses in the last 5 years: one entry per claim {date, amount, description}.",
+      "items": {
+        "type": "object"
+      }
+    },
+    "gl_claims_5yr_count": {
+      "category": "history",
+      "type": "integer",
+      "description": "Number of general liability claims in the last 5 years.",
+      "derived": "len(gl_claims)",
+      "example_questions": [
+        "Has the applicant had any General Liability losses in the last five (5) years?"
+      ]
+    },
+    "operates_other_businesses": {
+      "category": "history",
+      "type": "boolean",
+      "description": "Do the owners operate other businesses besides this one?",
+      "example_questions": [
+        "Does the applicant operate any other businesses besides this one?"
+      ]
+    },
+    "prior_coverage_canceled": {
+      "category": "history",
+      "type": "boolean",
+      "description": "Has prior coverage been canceled or non-renewed?",
+      "example_questions": [
+        "Has the applicant had prior coverage canceled or non-renewed?"
+      ]
+    },
+    "prior_coverage_lapse": {
+      "category": "history",
+      "type": "boolean",
+      "description": "Any lapse in coverage in the prior policy terms?",
+      "example_questions": [
+        "Has the business had a coverage lapse in any of the prior 4 policy terms?"
+      ]
+    },
+    "prior_coverage_status": {
+      "category": "history",
+      "type": "enum",
+      "description": "Current status of this line of coverage.",
+      "values": [
+        "coverage_in_force",
+        "current_lapse",
+        "new_venture_no_prior"
+      ],
+      "example_questions": [
+        "Current Coverage Status"
+      ]
+    },
+    "prior_coverage_years": {
+      "category": "history",
+      "type": "number",
+      "description": "Years of continuous prior coverage.",
+      "unit": "years",
+      "example_questions": [
+        "How many years of prior coverage does the business have?"
+      ]
+    },
+    "prior_legal_name_5yr": {
+      "category": "history",
+      "type": "boolean",
+      "description": "Has the business operated under a different legal name or entity in the last 5 years?",
+      "example_questions": [
+        "Historically, has the insured operated under a different legal name or legal entity within the last 5 years?"
+      ]
+    },
+    "wc_claims": {
+      "category": "history",
+      "type": "list",
+      "description": "Workers' comp claims or work-related injuries in the last 5 years: one entry per claim {date, amount, description}.",
+      "items": {
+        "type": "object"
+      }
+    },
+    "wc_claims_count": {
+      "category": "history",
+      "type": "integer",
+      "description": "Number of workers' comp claims in the last 5 years.",
+      "derived": "len(wc_claims)",
+      "example_questions": [
+        "Has the business had any claims or work-related injuries in the last 4 years?"
+      ]
+    },
+    "business_name": {
+      "category": "identity",
+      "type": "string",
+      "description": "Legal name of the business being insured.",
+      "example_questions": [
+        "Legal Business Name",
+        "Named Insured",
+        "What’s the name of the company or business you want to insure?"
+      ]
+    },
+    "business_start_date": {
+      "category": "identity",
+      "type": "date",
+      "description": "Date the business started operating."
+    },
+    "business_start_year": {
+      "category": "identity",
+      "type": "integer",
+      "description": "Year the business started.",
+      "derived": "int(business_start_date[:4])",
+      "example_questions": [
+        "In what year was the applicant's business founded?"
+      ]
+    },
+    "business_website": {
+      "category": "identity",
+      "type": "string",
+      "description": "Business website URL, or empty string if none.",
+      "nullable": true,
+      "example_questions": [
+        "Does the applicant have a website or online business listing (Facebook, Yelp, Google, etc)?",
+        "Please provide the applicant's website"
+      ]
+    },
+    "corporation_type": {
+      "category": "identity",
+      "type": "enum",
+      "description": "Legal entity type.",
+      "values": [
+        "llc",
+        "corporation",
+        "partnership",
+        "sole_proprietor",
+        "nonprofit",
+        "other"
+      ],
+      "example_questions": [
+        "Insured Entity Type",
+        "Legal Entity Type"
+      ]
+    },
+    "dba_names": {
+      "category": "identity",
+      "type": "list",
+      "description": "Trade names the business operates under ('doing business as'). Empty if none.",
+      "items": {
+        "type": "string"
+      },
+      "example_questions": [
+        "Doing Business As (optional)",
+        "Insured DBA (if applicable)"
+      ]
+    },
+    "fein": {
+      "category": "identity",
+      "type": "string",
+      "description": "Federal Employer Identification Number, 9 digits, no dash.",
+      "example_questions": [
+        "FEIN"
+      ]
+    },
+    "address_line": {
+      "category": "location",
+      "type": "string",
+      "description": "Street address of the primary location (number and street).",
+      "example_questions": [
+        "Address",
+        "Primary Mailing Address",
+        "What’s the primary business or location address? For multi-property risks, you’ll be able to add more properties during the submission.",
+        "What’s the primary business or location address? For multi-property risks, you’ll be able to add more properties during the submission. — Apt, unit, suite, floor, etc.",
+        "What’s the primary business or location address? For multi-property risks, you’ll be able to add more properties during the submission. — CA",
+        "What’s the primary business or location address? For multi-property risks, you’ll be able to add more properties during the submission. — CO",
+        "What’s the primary business or location address? For multi-property risks, you’ll be able to add more properties during the submission. — City",
+        "What’s the primary business or location address? For multi-property risks, you’ll be able to add more properties during the submission. — NY"
+      ]
+    },
+    "city": {
+      "category": "location",
+      "type": "string",
+      "description": "City of the primary location.",
+      "example_questions": [
+        "Address",
+        "City",
+        "Primary Mailing Address",
+        "What’s the primary business or location address? For multi-property risks, you’ll be able to add more properties during the submission.",
+        "What’s the primary business or location address? For multi-property risks, you’ll be able to add more properties during the submission. — Apt, unit, suite, floor, etc.",
+        "What’s the primary business or location address? For multi-property risks, you’ll be able to add more properties during the submission. — CA",
+        "What’s the primary business or location address? For multi-property risks, you’ll be able to add more properties during the submission. — CO",
+        "What’s the primary business or location address? For multi-property risks, you’ll be able to add more properties during the submission. — City"
+      ]
+    },
+    "multiple_locations": {
+      "category": "location",
+      "type": "boolean",
+      "description": "Does the business operate from more than one location?",
+      "example_questions": [
+        "Does this business have multiple locations?"
+      ]
+    },
+    "operations_outside_us": {
+      "category": "location",
+      "type": "boolean",
+      "description": "Any operations or exposure outside the United States?"
+    },
+    "state": {
+      "category": "location",
+      "type": "string",
+      "description": "Two-letter US state code of the primary location.",
+      "example_questions": [
+        "Address",
+        "In what states does the applicant have operations?",
+        "Primary Mailing Address",
+        "State",
+        "What’s the primary business or location address? For multi-property risks, you’ll be able to add more properties during the submission.",
+        "What’s the primary business or location address? For multi-property risks, you’ll be able to add more properties during the submission. — Apt, unit, suite, floor, etc.",
+        "What’s the primary business or location address? For multi-property risks, you’ll be able to add more properties during the submission. — CA",
+        "What’s the primary business or location address? For multi-property risks, you’ll be able to add more properties during the submission. — CO"
+      ]
+    },
+    "zip_code": {
+      "category": "location",
+      "type": "string",
+      "description": "5-digit ZIP code of the primary location.",
+      "example_questions": [
+        "Address",
+        "Business Zip Code",
+        "Primary Mailing Address",
+        "What’s the primary business or location address? For multi-property risks, you’ll be able to add more properties during the submission.",
+        "What’s the primary business or location address? For multi-property risks, you’ll be able to add more properties during the submission. — Apt, unit, suite, floor, etc.",
+        "What’s the primary business or location address? For multi-property risks, you’ll be able to add more properties during the submission. — CA",
+        "What’s the primary business or location address? For multi-property risks, you’ll be able to add more properties during the submission. — CO",
+        "What’s the primary business or location address? For multi-property risks, you’ll be able to add more properties during the submission. — City"
+      ]
+    },
+    "description_of_operations": {
+      "category": "operations",
+      "type": "string",
+      "description": "Plain-English description of what the business does, hours, and notable exposures.",
+      "example_questions": [
+        "Please describe the applicant's business operations"
+      ]
+    },
+    "hazardous_exposures": {
+      "category": "operations",
+      "type": "boolean",
+      "description": "Any work involving asbestos/lead/mold, explosives/demolition, federal coverages (USL&H, Jones Act...), nuclear, hazardous materials, aircraft/watercraft, staffing, oil/gas/mining, docks, marijuana, holiday decorations or firearms?",
+      "example_questions": [
+        "Does the insured do any work or exposure involving: Asbestos, lead, or mold Blasting, explosives, demolition, or wrecking Federal Coverages (USLH, FELA, Jones Act, Defense Base Act, etc.) Nuclear ener"
+      ]
+    },
+    "premises_activities": {
+      "category": "operations",
+      "type": "list",
+      "description": "Activities, features or services at the premises. Empty list if none of them apply.",
+      "items": {
+        "type": "enum",
+        "values": [
+          "bbq_pits_or_smokers",
+          "oxygen_bar",
+          "kava_bar",
+          "gambling_machines_or_live_dealers",
+          "hookah_or_shisha",
+          "alcohol_without_liquid",
+          "bottle_service_or_vip_section",
+          "cbd_sales",
+          "self_pouring_alcohol",
+          "brewing_or_winemaking_on_site",
+          "cigar_bar",
+          "aggressive_drink_specials",
+          "cover_charges",
+          "tableside_cooking",
+          "live_entertainment",
+          "happy_hour_specials",
+          "valet_parking",
+          "swimming_pool",
+          "food_delivery",
+          "ice_cream_truck",
+          "banquet_hall",
+          "offsite_catering",
+          "food_truck"
+        ]
+      },
+      "example_questions": [
+        "Aggressive Drink Specials",
+        "Alcohol without Liquid (AWOL)",
+        "BBQ Pits or Smokers",
+        "Banquet hall/facilities",
+        "Bottle Service or a VIP Section",
+        "CBD sales or CBD infused beverages sold",
+        "Cigar Bars",
+        "Do any employees or uninsured performers provide live entertainment?"
+      ]
+    },
+    "serves_alcohol": {
+      "category": "operations",
+      "type": "boolean",
+      "description": "Does the business sell or serve alcohol?"
+    },
+    "uses_subcontractors": {
+      "category": "operations",
+      "type": "boolean",
+      "description": "Does the business pay 1099 workers, cash workers or subcontractors to do work on its behalf?",
+      "example_questions": [
+        "Does applicant hire subcontractors to work on their behalf?",
+        "Does the insured expect to pay for the service of 1099 employees, cash workers, or subcontractors?"
+      ]
+    },
+    "active_owners": {
+      "category": "people",
+      "type": "integer",
+      "description": "Number of owners actively working in the business.",
+      "example_questions": [
+        "Total number of active owners"
+      ]
+    },
+    "owner_years_experience": {
+      "category": "people",
+      "type": "number",
+      "description": "Years of industry experience of the owners/principals.",
+      "unit": "years",
+      "example_questions": [
+        "3-5 years",
+        "6 years or more",
+        "Does the applicant have at least three (3) years of experience in the trades they perform work in?",
+        "less than 3 years"
+      ]
+    },
+    "total_full_time": {
+      "category": "people",
+      "type": "integer",
+      "description": "Total full-time employees (excluding owners).",
+      "derived": "sum(c['full_time'] for c in wc_classes)",
+      "example_questions": [
+        "Total number of full time employees (not including owners)"
+      ]
+    },
+    "total_part_time": {
+      "category": "people",
+      "type": "integer",
+      "description": "Total part-time employees (excluding owners).",
+      "derived": "sum(c['part_time'] for c in wc_classes)",
+      "example_questions": [
+        "Total number of part time employees (not including owners)"
+      ]
+    },
+    "blanket_waiver": {
+      "category": "policy",
+      "type": "boolean",
+      "description": "Is a blanket waiver of subrogation requested?"
+    },
+    "effective_date": {
+      "category": "policy",
+      "type": "date",
+      "description": "Requested policy effective (start) date.",
+      "example_questions": [
+        "Policy Effective Date",
+        "Requested Policy Period — MM/DD/YYYY"
+      ]
+    },
+    "el_limits": {
+      "category": "policy",
+      "type": "object",
+      "description": "Requested employers' liability limits, USD: {each_accident, disease_policy, disease_each_employee}.",
+      "fields": {
+        "each_accident": "number",
+        "disease_policy": "number",
+        "disease_each_employee": "number"
+      }
+    },
+    "has_liquor_liability_policy": {
+      "category": "policy",
+      "type": "boolean",
+      "description": "Does the business have a separate liquor liability policy in place?",
+      "example_questions": [
+        "Does the applicant have a separate Liquor Liability policy in place?"
+      ]
+    },
+    "liquor_excludes_assault_battery": {
+      "category": "policy",
+      "type": "boolean",
+      "description": "Does the liquor policy exclude or sub-limit assault & battery? (null if no liquor policy)",
+      "nullable": true,
+      "example_questions": [
+        "Does the Liquor Liability policy exclude or sub-limit coverage related to Assault & Battery?"
+      ]
+    },
+    "liquor_limits_at_least_gl": {
+      "category": "policy",
+      "type": "boolean",
+      "description": "Are the liquor liability limits at least the general liability limits requested? (null if no liquor policy)",
+      "nullable": true,
+      "example_questions": [
+        "Are the Liquor Liability limits in place equal to or greater than the General Liability limits being requested?"
+      ]
+    },
+    "policy_end_date": {
+      "category": "policy",
+      "type": "date",
+      "description": "Requested policy expiration date.",
+      "example_questions": [
+        "Requested Policy Period — MM/DD/YYYY"
+      ]
+    },
+    "amusement_devices_on_premises": {
+      "category": "premises",
+      "type": "boolean",
+      "description": "Any amusement devices other than electronic games (mechanical bulls, inflatables, ...)?",
+      "example_questions": [
+        "Are there any amusement devices other than electronic games at the establishment including but not limited to: darts stationary video games shuffleboard pool table?"
+      ]
+    },
+    "bbq_hazards": {
+      "category": "premises",
+      "type": "boolean",
+      "description": "Are BBQ pits/smokers ever left unattended or otherwise hazardous? (null if none)",
+      "nullable": true,
+      "example_questions": [
+        "Is any of the following true about bbq pits or smokers at the location: Pits/smokers are left unattended Pits/smokers are less than 25 ft from any structure Pits/smokers are operated overnight or outs"
+      ]
+    },
+    "bbq_over_100ft_from_premises": {
+      "category": "premises",
+      "type": "boolean",
+      "description": "Are all BBQ pits and smokers more than 100 ft from covered buildings? (null if none)",
+      "nullable": true,
+      "example_questions": [
+        "Are all bbq pits and smokers greater than a 100 ft away from covered premises?"
+      ]
+    },
+    "clientele_under_25": {
+      "category": "premises",
+      "type": "boolean",
+      "description": "Is the average clientele age under 25, or does it cater to college students?",
+      "example_questions": [
+        "Does the establishment have an average age of clientele under 25 or cater to college students?"
+      ]
+    },
+    "college_student_clientele_pct": {
+      "category": "premises",
+      "type": "number",
+      "description": "Share of clientele who are college students.",
+      "unit": "percent",
+      "range": [
+        0,
+        100
+      ],
+      "example_questions": [
+        "Is the establishment's clientele made up of 25% or more college students?"
+      ]
+    },
+    "electrical_hazards_present": {
+      "category": "premises",
+      "type": "boolean",
+      "description": "Any aluminum, pigtailed or knob-and-tube wiring, or similar electrical hazards at a location?",
+      "example_questions": [
+        "Does any location have any of the following: Aluminum wiring, pigtailed wiring or knob and tube wiring Fuse-based electrical systems / Fuses present Electrical system is less than 100 AMP service Chal"
+      ]
+    },
+    "employs_bouncers_or_security": {
+      "category": "premises",
+      "type": "boolean",
+      "description": "Does the business use armed guards, bouncers, security or parking-lot control?",
+      "example_questions": [
+        "Do any employees of the insured work as bouncers or security guards?",
+        "Does the establishment have any armed guards, bouncers, armed security, or parking lot control?"
+      ]
+    },
+    "firearms_on_premises": {
+      "category": "premises",
+      "type": "boolean",
+      "description": "Are guns or firearms allowed or kept on the premises?",
+      "example_questions": [
+        "Does the establishment allow or keep any guns or firearms on the premises?"
+      ]
+    },
+    "hold_harmless_for_security": {
+      "category": "premises",
+      "type": "boolean",
+      "description": "Does the business give a hold-harmless agreement in favour of a private security company?",
+      "example_questions": [
+        "Does the insured provide a hold harmless agreement in favor of any private security company, or any type of municipal police department, county sheriff agency, or other public entity law enforcement a"
+      ]
+    },
+    "hookah_receipts_pct": {
+      "category": "premises",
+      "type": "number",
+      "description": "Share of receipts from hookah or shisha.",
+      "unit": "percent",
+      "range": [
+        0,
+        100
+      ],
+      "example_questions": [
+        "Does any establishment have more than 25% of receipts from Hookah or Shisha Operations?"
+      ]
+    },
+    "hosts_special_events": {
+      "category": "premises",
+      "type": "boolean",
+      "description": "Does it host special events on the premises?",
+      "example_questions": [
+        "Does the establishment host special events on premises?"
+      ]
+    },
+    "live_ent_days_per_week": {
+      "category": "premises",
+      "type": "number",
+      "description": "Days per week with DJs or live bands.",
+      "unit": "days",
+      "range": [
+        0,
+        7
+      ],
+      "example_questions": [
+        "Does live entertainment include DJs or bands/musical performances more than 3 days per week?"
+      ]
+    },
+    "live_ent_high_risk_genres": {
+      "category": "premises",
+      "type": "boolean",
+      "description": "Is live entertainment rap, punk, Latin, underground or EDM concerts? (null if none)",
+      "nullable": true,
+      "example_questions": [
+        "Is the live entertainment performed Rap, Punk, Latin, Underground, or EDM Concerts?"
+      ]
+    },
+    "live_ent_national_acts": {
+      "category": "premises",
+      "type": "boolean",
+      "description": "Does live entertainment feature nationally known acts? (null if none)",
+      "nullable": true,
+      "example_questions": [
+        "Does any live entertainment performance feature a nationally known act?"
+      ]
+    },
+    "open_after_mandated_closing": {
+      "category": "premises",
+      "type": "boolean",
+      "description": "Ever open after the state-mandated closing time?",
+      "example_questions": [
+        "Is the establishment ever open after the state mandated closing time?"
+      ]
+    },
+    "operates_as_nightclub_or_adult_venue": {
+      "category": "premises",
+      "type": "boolean",
+      "description": "Does it operate as, or turn into, a nightclub, gentleman's club, discotheque, lounge or similar?",
+      "example_questions": [
+        "Does the establishment operate as or turn into: nightclub gentleman's club discotheque lounges cabarets (host/hostess bars) and/or exotic dancing or strip clubs or other similar venue"
+      ]
+    },
+    "operations_after_2am": {
+      "category": "premises",
+      "type": "boolean",
+      "description": "Any operations after 2 a.m., or open 24 hours?",
+      "example_questions": [
+        "Does the insured have any operations after 2AM?",
+        "Is the establishment open after 2 a.m. or open 24 hours?"
+      ]
+    },
+    "patron_participation_contests": {
+      "category": "premises",
+      "type": "boolean",
+      "description": "Any patron-participation contests or recreational devices?",
+      "example_questions": [
+        "Is there any patron participation in contests such as or with recreational devices including but not limited to: mechanical bulls wet t-shirt contests mud wrestling tough man competitions mosh pits st"
+      ]
+    },
+    "raw_food_over_half_receipts": {
+      "category": "premises",
+      "type": "boolean",
+      "description": "Does raw food make up more than half of receipts?",
+      "example_questions": [
+        "Does raw food comprise more than half of receipts?"
+      ]
+    },
+    "renovations_or_unrepaired_damage": {
+      "category": "premises",
+      "type": "boolean",
+      "description": "Any renovations under way, unrepaired property damage, or equipment/property rented to others?",
+      "example_questions": [
+        "Are any renovations taking place, is there any unrepaired property damage of any kind, or does the applicant rent equipment or property to others?"
+      ]
+    },
+    "self_cooking_available": {
+      "category": "premises",
+      "type": "boolean",
+      "description": "Can patrons cook for themselves (self-cooking or tableside)? (null if no tableside cooking)",
+      "nullable": true,
+      "example_questions": [
+        "Is self-cooking or tableside cooking available to patrons?"
+      ]
+    },
+    "service_begins_after_6pm": {
+      "category": "premises",
+      "type": "boolean",
+      "description": "Does service usually begin after 6 p.m.?",
+      "example_questions": [
+        "Does the establishment usually begin service after 6pm?"
+      ]
+    },
+    "unprotected_cooking_equipment": {
+      "category": "premises",
+      "type": "boolean",
+      "description": "Any commercial cooking equipment without a UL300 (Ansul) fire suppression system?",
+      "example_questions": [
+        "Does any establishment have Commercial Cooking equipment without UL300 Ansul Fire extinguishing system?"
+      ]
+    },
+    "valet_by_employees": {
+      "category": "premises",
+      "type": "boolean",
+      "description": "Is valet parking done by the business's own employees (not a subcontractor)? (null if no valet)",
+      "nullable": true,
+      "example_questions": [
+        "Is any valet parking done by employees of the establishment (as opposed to subcontractors)?"
+      ]
+    },
+    "clerical_do_field_work": {
+      "category": "workers_comp",
+      "type": "boolean",
+      "description": "Do clerical staff or salespeople do installation, delivery or door-to-door sales?"
+    },
+    "employees_drive_over_10pct": {
+      "category": "workers_comp",
+      "type": "boolean",
+      "description": "Do any employees drive for work more than 10% of their time?",
+      "example_questions": [
+        "Does the insured have any employees that drive more than 10% of the time?"
+      ]
+    },
+    "employees_work_from_home": {
+      "category": "workers_comp",
+      "type": "boolean",
+      "description": "Do employees work from home under normal circumstances?"
+    },
+    "follows_osha": {
+      "category": "workers_comp",
+      "type": "boolean",
+      "description": "Are employees required to follow OSHA guidelines for their work?",
+      "example_questions": [
+        "Are employees required to follow OSHA guidelines?"
+      ]
+    },
+    "include_owners_officers": {
+      "category": "workers_comp",
+      "type": "boolean",
+      "description": "Should owners/officers be included (covered) on the workers' comp policy?",
+      "example_questions": [
+        "Will owners or officers be included in the policy?"
+      ]
+    },
+    "lifting_safety_devices": {
+      "category": "workers_comp",
+      "type": "string",
+      "description": "Equipment and practices used when lifting heavy items (null if no heavy lifting).",
+      "nullable": true,
+      "example_questions": [
+        "What safety devices do the insured's employees use when lifting?"
+      ]
+    },
+    "lifts_over_50lbs": {
+      "category": "workers_comp",
+      "type": "boolean",
+      "description": "Do employees ever lift more than 50 lbs?",
+      "example_questions": [
+        "Are there any instances where an employee will need to lift something (e.g. products, objects, people, animals) weighing more than 50lbs?"
+      ]
+    },
+    "max_depth_below_ground_ft": {
+      "category": "workers_comp",
+      "type": "number",
+      "description": "Maximum depth below ground employees work at.",
+      "unit": "feet",
+      "example_questions": [
+        "What is the maximum depth that employees will work below ground?"
+      ]
+    },
+    "max_height_above_ground_ft": {
+      "category": "workers_comp",
+      "type": "number",
+      "description": "Maximum height above ground employees work at.",
+      "unit": "feet",
+      "example_questions": [
+        "What is the maximum height that employees will work above ground?"
+      ]
+    },
+    "max_lift_lbs": {
+      "category": "workers_comp",
+      "type": "number",
+      "description": "Maximum weight employees lift unassisted.",
+      "unit": "lbs",
+      "example_questions": [
+        "What is the maximum weight employees lift unassisted?"
+      ]
+    },
+    "staffing_peo_or_leasing": {
+      "category": "workers_comp",
+      "type": "boolean",
+      "description": "Does the business operate as a staffing company, PEO, employee leasing company, freight broker or paper contractor?"
+    },
+    "total_payroll": {
+      "category": "workers_comp",
+      "type": "number",
+      "description": "Total annual payroll across workers' comp classes, USD.",
+      "unit": "USD",
+      "derived": "sum(c['payroll'] for c in wc_classes)",
+      "example_questions": [
+        "Employee Payroll"
+      ]
+    },
+    "wc_classes": {
+      "category": "workers_comp",
+      "type": "list",
+      "description": "Workers' comp rating classes: one entry per class with the class code (as used by the state's rating bureau), full-time and part-time employee counts and annual payroll (excluding owners/officers).",
+      "items": {
+        "type": "object",
+        "fields": {
+          "code": "string",
+          "full_time": "integer",
+          "part_time": "integer",
+          "payroll": "number (USD)"
+        }
+      },
+      "example_questions": [
+        "Class Code (row 1)",
+        "Class Code (row 2)",
+        "Class Code (row 3)",
+        "Full-time Employees (row 1)",
+        "Full-time Employees (row 2)",
+        "Full-time Employees (row 3)",
+        "Part-time Employees (row 1)",
+        "Part-time Employees (row 2)"
+      ]
+    },
+    "years_with_employees": {
+      "category": "workers_comp",
+      "type": "number",
+      "description": "How many years the business has had at least one employee (excluding owners/officers).",
+      "unit": "years",
+      "example_questions": [
+        "How long has the business had at least one employee, excluding owners and officers?"
+      ]
+    }
+  }
+}

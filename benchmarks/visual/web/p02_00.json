@@ -1,0 +1,83 @@
+{
+ "url": "tests/fixtures/label_page.html",
+ "truth": [
+  {
+   "kind": "button",
+   "box": [
+    28,
+    66,
+    99,
+    87
+   ],
+   "label": "Sign Out",
+   "alts": [
+    "Jane Agent"
+   ],
+   "tag": "button",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "button",
+   "box": [
+    457,
+    108,
+    480,
+    129
+   ],
+   "label": "?",
+   "alts": [],
+   "tag": "button",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "text_field",
+   "box": [
+    480,
+    87,
+    662,
+    123
+   ],
+   "label": "Description of business operations / other comments ?",
+   "alts": [
+    "Description of business operations / other comments ?"
+   ],
+   "tag": "textarea",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "text_field",
+   "box": [
+    145,
+    187,
+    324,
+    208
+   ],
+   "label": "Street address",
+   "alts": [
+    "Street address"
+   ],
+   "tag": "input",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "text_field",
+   "box": [
+    360,
+    187,
+    539,
+    208
+   ],
+   "label": "City",
+   "alts": [
+    "City"
+   ],
+   "tag": "input",
+   "type": "",
+   "checked": false
+  }
+ ]
+}

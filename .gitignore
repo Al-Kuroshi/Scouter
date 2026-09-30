@@ -1,0 +1,16 @@
+# run output (reports, sessions, screenshots, videos, run state)
+output/
+# secrets
+config/credentials.json
+.env
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+# rules the AI answerer learned (review before committing)
+apps/insurance/recipes/*.learned.json
+
+# site plug-ins (MFA helpers, per-site settings): kept out of the public repo
+sites/

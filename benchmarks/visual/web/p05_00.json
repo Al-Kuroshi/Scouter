@@ -1,0 +1,53 @@
+{
+ "url": "https://the-internet.herokuapp.com/checkboxes",
+ "truth": [
+  {
+   "kind": "checkbox",
+   "box": [
+    155,
+    89,
+    168,
+    102
+   ],
+   "label": "",
+   "alts": [
+    "Checkboxes"
+   ],
+   "tag": "input",
+   "type": "checkbox",
+   "checked": false
+  },
+  {
+   "kind": "checkbox",
+   "box": [
+    155,
+    118,
+    168,
+    131
+   ],
+   "label": "",
+   "alts": [
+    "Checkboxes"
+   ],
+   "tag": "input",
+   "type": "checkbox",
+   "checked": true
+  },
+  {
+   "kind": "link",
+   "box": [
+    609,
+    201,
+    769,
+    220
+   ],
+   "label": "Elemental Selenium",
+   "alts": [
+    "Checkboxes checkbox 1 checkbox 2"
+   ],
+   "tag": "a",
+   "type": "",
+   "checked": false
+  }
+ ]
+}

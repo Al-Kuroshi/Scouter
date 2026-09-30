@@ -1,0 +1,274 @@
+{
+  "name": "pathpoint_explored",
+  "description": "Written by recipe_writer from 2 run(s): 20260929-235408_blank (riverbend_coffee), 20260930-005516_blank (morning_fork)",
+  "credentials": {
+    "file": "credentials.json",
+    "key": "pathpoint"
+  },
+  "default_answer": "No",
+  "steps": [
+    {
+      "do": "goto",
+      "url": "https://demo.pathpoint.dev/login"
+    },
+    {
+      "do": "fill_secret",
+      "question": "^email$",
+      "key": "username"
+    },
+    {
+      "do": "fill_secret",
+      "question": "^password$",
+      "key": "password"
+    },
+    {
+      "do": "wait",
+      "action": "^sign\\ in$",
+      "timeout": 60
+    },
+    {
+      "do": "click",
+      "action": "^sign\\ in$"
+    },
+    {
+      "do": "wait",
+      "url_not": "/login",
+      "timeout": 60
+    },
+    {
+      "do": "flow_loop",
+      "until_url": "/review",
+      "advance": "^(class\\ of\\ business\\ 0/1|edit|enter|next|start\\ submission|the\\ morning\\ fork\\ general\\ liability\\ for\\ restaurants\\ draft\\ 3\\ minutes\\ ago\\ i)$",
+      "advance_by_page": {
+        "/start": "^(enter|next|start\\ submission)$",
+        "/classOfBusiness": "^(next)$",
+        "/generalInformation": "^(next)$",
+        "/eligibility": "^(next)$",
+        "/exposures": "^(next)$",
+        "/coverageDetails": "^(next|review)$",
+        "/review": "^(class\\ of\\ business\\ 0/1|edit)$"
+      },
+      "dismiss": "^(close\\ release\\ modal)$",
+      "dismiss_generic": "^(got it|no thanks|(close|dismiss|hide)\\b.*|skip( for now)?|ok|okay|accept( all)?( cookies)?|not now|later|x|×)$",
+      "wait_while": "analyzing|processing|hold tight|loading|please wait|one moment",
+      "timeout": 900
+    },
+    {
+      "do": "check_no_warnings"
+    },
+    {
+      "do": "wait",
+      "action": "^submit$",
+      "timeout": 60
+    },
+    {
+      "do": "click",
+      "action": "^submit$",
+      "final": true
+    }
+  ],
+  "rules": [
+    {
+      "match": "^what\\ type\\ of\\ restaurant\\ is\\ your\\ applicant\\?\\ select\\ all\\ that\\ apply\\.\\ descriptions\\ are\\ available\\ for\\ some\\ classes\\ by\\ clicking\\ on\\ the\\ corresponding\\ class\\ code\\.$",
+      "value": "gl_class_code"
+    },
+    {
+      "match": "^requested\\ policy\\ period\\ —\\ mm/dd/yyyy$",
+      "values": [
+        "effective_date",
+        "add_years(effective_date, 1)"
+      ]
+    },
+    {
+      "match": "^6\\ years\\ or\\ more$",
+      "value": "owner_years_experience"
+    },
+    {
+      "match": "^are\\ any\\ renovations\\ taking\\ place,\\ is\\ there\\ any\\ unrepaired\\ property\\ damage\\ of\\ any\\ kind,\\ or\\ does\\ the\\ applicant\\ rent\\ equipment\\ or\\ property\\ to\\ others\\?$",
+      "value": "yesno(renovations_or_unrepaired_damage)"
+    },
+    {
+      "match": "^are\\ there\\ any\\ amusement\\ devices\\ other\\ than\\ electronic\\ games\\ at\\ the\\ establishment\\ including\\ but\\ not\\ limited\\ to:\\ darts\\ stationary\\ video\\ games\\ shuffleboard\\ pool\\ table\\?$",
+      "value": "yesno(amusement_devices_on_premises)"
+    },
+    {
+      "match": "^does\\ any\\ establishment\\ have\\ commercial\\ cooking\\ equipment\\ without\\ ul300\\ ansul\\ fire\\ extinguishing\\ system\\?$",
+      "value": "yesno(unprotected_cooking_equipment)"
+    },
+    {
+      "match": "^does\\ any\\ location\\ have\\ any\\ of\\ the\\ following:\\ aluminum\\ wiring,\\ pigtailed\\ wiring\\ or\\ knob\\ and\\ tube\\ wiring\\ fuse\\-based\\ electrical\\ systems\\ /\\ fuses\\ present\\ electrical\\ system\\ is\\ less\\ than\\ 100\\ amp\\ service\\ chal$",
+      "value": "yesno(electrical_hazards_present)"
+    },
+    {
+      "match": "^does\\ raw\\ food\\ comprise\\ more\\ than\\ half\\ of\\ receipts\\?$",
+      "value": "yesno(raw_food_over_half_receipts)"
+    },
+    {
+      "match": "^does\\ the\\ applicant\\ have\\ a\\ separate\\ liquor\\ liability\\ policy\\ in\\ place\\?$",
+      "value": "yesno(has_liquor_liability_policy)"
+    },
+    {
+      "match": "^does\\ the\\ establishment\\ allow\\ or\\ keep\\ any\\ guns\\ or\\ firearms\\ on\\ the\\ premises\\?$",
+      "value": "yesno(firearms_on_premises)"
+    },
+    {
+      "match": "^does\\ the\\ establishment\\ have\\ an\\ average\\ age\\ of\\ clientele\\ under\\ 25\\ or\\ cater\\ to\\ college\\ students\\?$",
+      "value": "yesno(clientele_under_25)"
+    },
+    {
+      "match": "^does\\ the\\ establishment\\ have\\ any\\ armed\\ guards,\\ bouncers,\\ armed\\ security,\\ or\\ parking\\ lot\\ control\\?$",
+      "value": "yesno(employs_bouncers_or_security)"
+    },
+    {
+      "match": "^does\\ the\\ establishment\\ host\\ special\\ events\\ on\\ premises\\?$",
+      "value": "yesno(hosts_special_events)"
+    },
+    {
+      "match": "^does\\ the\\ establishment\\ operate\\ as\\ or\\ turn\\ into:\\ nightclub\\ gentleman's\\ club\\ discotheque\\ lounges\\ cabarets\\ \\(host/hostess\\ bars\\)\\ and/or\\ exotic\\ dancing\\ or\\ strip\\ clubs\\ or\\ other\\ similar\\ venue$",
+      "value": "yesno(operates_as_nightclub_or_adult_venue)"
+    },
+    {
+      "match": "^does\\ the\\ establishment\\ usually\\ begin\\ service\\ after\\ 6pm\\?$",
+      "value": "yesno(service_begins_after_6pm)"
+    },
+    {
+      "match": "^does\\ the\\ insured\\ provide\\ a\\ hold\\ harmless\\ agreement\\ in\\ favor\\ of\\ any\\ private\\ security\\ company,\\ or\\ any\\ type\\ of\\ municipal\\ police\\ department,\\ county\\ sheriff\\ agency,\\ or\\ other\\ public\\ entity\\ law\\ enforcement\\ a$",
+      "value": "yesno(hold_harmless_for_security)"
+    },
+    {
+      "match": "^is\\ more\\ than\\ 50%\\ of\\ the\\ establishment's\\ receipts\\ from\\ liquor\\?$",
+      "value": "yesno(alcohol_sale_pct > 50)"
+    },
+    {
+      "match": "^is\\ the\\ establishment\\ ever\\ open\\ after\\ the\\ state\\ mandated\\ closing\\ time\\?$",
+      "value": "yesno(open_after_mandated_closing)"
+    },
+    {
+      "match": "^is\\ the\\ establishment\\ open\\ after\\ 2\\ a\\.m\\.\\ or\\ open\\ 24\\ hours\\?$",
+      "value": "yesno(operations_after_2am)"
+    },
+    {
+      "match": "^is\\ there\\ any\\ patron\\ participation\\ in\\ contests\\ such\\ as\\ or\\ with\\ recreational\\ devices\\ including\\ but\\ not\\ limited\\ to:\\ mechanical\\ bulls\\ wet\\ t\\-shirt\\ contests\\ mud\\ wrestling\\ tough\\ man\\ competitions\\ mosh\\ pits\\ st$",
+      "value": "yesno(patron_participation_contests)"
+    },
+    {
+      "match": "^alcohol\\ sales$",
+      "value": "alcohol_sales"
+    },
+    {
+      "match": "^food\\ sales$",
+      "value": "food_sales"
+    },
+    {
+      "match": "^does\\ the\\ applicant\\ have\\ a\\ website\\ or\\ online\\ business\\ listing\\ \\(facebook,\\ yelp,\\ google,\\ etc\\)\\?$",
+      "value": "yesno(bool(business_website))"
+    },
+    {
+      "match": "^does\\ the\\ applicant\\ operate\\ any\\ other\\ businesses\\ besides\\ this\\ one\\?$",
+      "value": "yesno(operates_other_businesses)"
+    },
+    {
+      "match": "^has\\ the\\ applicant\\ declared\\ bankruptcy\\ in\\ the\\ past\\ five\\ \\(5\\)\\ years\\?$",
+      "value": "yesno(declared_bankruptcy_5yr)"
+    },
+    {
+      "match": "^has\\ the\\ applicant\\ had\\ any\\ general\\ liability\\ losses\\ in\\ the\\ last\\ five\\ \\(5\\)\\ years\\?$",
+      "value": "yesno(gl_claims_5yr_count > 0)"
+    },
+    {
+      "match": "^has\\ the\\ applicant\\ had\\ prior\\ coverage\\ canceled\\ or\\ non\\-renewed\\?$",
+      "value": "yesno(prior_coverage_canceled)"
+    },
+    {
+      "match": "^in\\ what\\ year\\ was\\ the\\ applicant's\\ business\\ founded\\?$",
+      "value": "business_start_year"
+    },
+    {
+      "match": "^insured\\ entity\\ type$",
+      "value": "corporation_type"
+    },
+    {
+      "match": "^please\\ describe\\ the\\ applicant's\\ business\\ operations$",
+      "value": "description_of_operations"
+    },
+    {
+      "match": "^please\\ explain\\.$",
+      "value": "business_start_year"
+    },
+    {
+      "match": "^please\\ provide\\ the\\ applicant's\\ website$",
+      "value": "business_website"
+    },
+    {
+      "match": "^choose\\ your\\ needed\\ coverage\\ step\\ 2\\ of\\ 3\\ select\\ from\\ the\\ coverage\\ types\\ available\\ for\\ your\\ client’s\\ business\\.$",
+      "value": "'GENERAL LIABILITY Covers the client’s business operations'"
+    },
+    {
+      "match": "^general\\ liability\\ options\\ these\\ business\\ types\\ support\\ general\\ liability\\ as\\ a\\ standalone\\ line\\.$",
+      "value": "MAP_BUSINESS_CATEGORY.get(str(business_category))"
+    },
+    {
+      "match": "^what’s\\ the\\ name\\ of\\ the\\ company\\ or\\ business\\ you\\ want\\ to\\ insure\\?$",
+      "value": "business_name"
+    },
+    {
+      "match": "^what’s\\ the\\ primary\\ business\\ or\\ location\\ address\\?\\ for\\ multi\\-property\\ risks,\\ you’ll\\ be\\ able\\ to\\ add\\ more\\ properties\\ during\\ the\\ submission\\.$",
+      "value": "str(address_line) + ', ' + str(city) + ', ' + str(state) + ' ' + str(zip_code)"
+    },
+    {
+      "match": "^what’s\\ the\\ primary\\ business\\ or\\ location\\ address\\?\\ for\\ multi\\-property\\ risks,\\ you’ll\\ be\\ able\\ to\\ add\\ more\\ properties\\ during\\ the\\ submission\\.\\ —\\ city$",
+      "value": "city"
+    },
+    {
+      "match": "^what’s\\ the\\ primary\\ business\\ or\\ location\\ address\\?\\ for\\ multi\\-property\\ risks,\\ you’ll\\ be\\ able\\ to\\ add\\ more\\ properties\\ during\\ the\\ submission\\.\\ —\\ guided\\ basics\\ state$",
+      "value": "state"
+    },
+    {
+      "match": "^what’s\\ the\\ primary\\ business\\ or\\ location\\ address\\?\\ for\\ multi\\-property\\ risks,\\ you’ll\\ be\\ able\\ to\\ add\\ more\\ properties\\ during\\ the\\ submission\\.\\ —\\ street\\ address$",
+      "value": "None"
+    },
+    {
+      "match": "^what’s\\ the\\ primary\\ business\\ or\\ location\\ address\\?\\ for\\ multi\\-property\\ risks,\\ you’ll\\ be\\ able\\ to\\ add\\ more\\ properties\\ during\\ the\\ submission\\.\\ —\\ zip\\ code$",
+      "value": "zip_code"
+    }
+  ],
+  "cards": [],
+  "constants": {
+    "MAP_BUSINESS_CATEGORY": {
+      "restaurant": "Restaurants: Food and beverage establishments including bars"
+    }
+  },
+  "generated_from": {
+    "runs": [
+      {
+        "session": "output/sessions/20260929-235408_blank",
+        "business": "riverbend_coffee"
+      },
+      {
+        "session": "/home/daslaptop/scout-framework/output/sessions/20260930-005516_blank",
+        "business": "morning_fork"
+      }
+    ],
+    "written": "2026-09-30T01:16:19",
+    "how": {
+      "fact with the same value": 14,
+      "date from a fact": 1,
+      "fact (match 100)": 20,
+      "fact (match 100.0)": 1,
+      "none": 1,
+      "fact (match 99.97)": 1,
+      "literal": 1,
+      "table learned from the runs (match 103)": 1,
+      "several facts combined": 1,
+      "left as the site fills it": 1
+    }
+  },
+  "review": [
+    "no rule: answers differ by business and no fact explains them: 'Has the applicant been in business more than 12 months with no prior insurance c' {'riverbend_coffee': 'No', 'morning_fork': 'Yes'}",
+    "a run could not confirm this answer: \"Please describe the applicant's business operations\"",
+    "literal (same in 1 run(s), not tied to a fact): 'Choose your needed coverage Step 2 of 3 Select from the coverage types available' = 'GENERAL LIABILITY Covers the client’s business operations'",
+    "no card rule: different picks and no fact explains them: ['Find coverage with Pathpoint demo', 'Find coverage with Pathpoint: General Liability + Restaurants Analyzing your client’s information AI Hold tight! Process']",
+    "no card rule: different picks and no fact explains them: ['16910', 'Restaurant - No Sale of Alcoholic Beverages - No Table Service, Seating', 'Restaurant - With Sale of Alcoholic Beverages <30% of Annual Receipts - Table Service']",
+    "no card rule: different picks and no fact explains them: ['1', '2', 'Open calendar']"
+  ]
+}

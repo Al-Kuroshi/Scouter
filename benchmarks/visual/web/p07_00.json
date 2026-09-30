@@ -1,0 +1,93 @@
+{
+ "url": "https://the-internet.herokuapp.com/login",
+ "truth": [
+  {
+   "kind": "text_field",
+   "box": [
+    155,
+    234,
+    625,
+    267
+   ],
+   "label": "Username",
+   "alts": [
+    "Username"
+   ],
+   "tag": "input",
+   "type": "text",
+   "checked": false
+  },
+  {
+   "kind": "text_field",
+   "box": [
+    155,
+    297,
+    625,
+    330
+   ],
+   "label": "Password",
+   "alts": [
+    "Password"
+   ],
+   "tag": "input",
+   "type": "password",
+   "checked": false
+  },
+  {
+   "kind": "button",
+   "box": [
+    155,
+    344,
+    326,
+    403
+   ],
+   "label": "Login",
+   "alts": [
+    "Password"
+   ],
+   "tag": "button",
+   "type": "submit",
+   "checked": false
+  },
+  {
+   "kind": "link",
+   "box": [
+    609,
+    477,
+    769,
+    496
+   ],
+   "label": "Elemental Selenium",
+   "alts": [],
+   "tag": "a",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "clickable",
+   "box": [
+    155,
+    218,
+    625,
+    232
+   ],
+   "label": "Username",
+   "alts": [],
+   "tag": "label",
+   "type": ""
+  },
+  {
+   "kind": "clickable",
+   "box": [
+    155,
+    281,
+    625,
+    295
+   ],
+   "label": "Password",
+   "alts": [],
+   "tag": "label",
+   "type": ""
+  }
+ ]
+}

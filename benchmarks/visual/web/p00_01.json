@@ -1,0 +1,281 @@
+{
+ "url": "tests/fixtures/test_page.html",
+ "truth": [
+  {
+   "kind": "button",
+   "box": [
+    41,
+    -2,
+    107,
+    19
+   ],
+   "label": "Tab one",
+   "alts": [
+    "Tabs"
+   ],
+   "tag": "button",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "button",
+   "box": [
+    112,
+    -2,
+    178,
+    19
+   ],
+   "label": "Tab two",
+   "alts": [
+    "Tab one"
+   ],
+   "tag": "button",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "text_field",
+   "box": [
+    41,
+    156,
+    220,
+    177
+   ],
+   "label": "Search",
+   "alts": [
+    "Search",
+    "Form (GET)"
+   ],
+   "tag": "input",
+   "type": "search",
+   "checked": false
+  },
+  {
+   "kind": "text_field",
+   "box": [
+    232,
+    156,
+    411,
+    177
+   ],
+   "label": "Email",
+   "alts": [
+    "Email",
+    "Form (GET)"
+   ],
+   "tag": "input",
+   "type": "email",
+   "checked": false
+  },
+  {
+   "kind": "text_field",
+   "box": [
+    423,
+    156,
+    484,
+    177
+   ],
+   "label": "",
+   "alts": [
+    "Form (GET)"
+   ],
+   "tag": "input",
+   "type": "number",
+   "checked": false
+  },
+  {
+   "kind": "dropdown",
+   "box": [
+    496,
+    157,
+    557,
+    176
+   ],
+   "label": "",
+   "alts": [
+    "Form (GET)"
+   ],
+   "tag": "select",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "checkbox",
+   "box": [
+    573,
+    160,
+    586,
+    173
+   ],
+   "label": "Newsletter",
+   "alts": [
+    "Red Green Blue"
+   ],
+   "tag": "input",
+   "type": "checkbox",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "box": [
+    692,
+    160,
+    705,
+    173
+   ],
+   "label": "Small",
+   "alts": [
+    "Newsletter"
+   ],
+   "tag": "input",
+   "type": "radio",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "box": [
+    771,
+    160,
+    784,
+    173
+   ],
+   "label": "Large",
+   "alts": [
+    "Small"
+   ],
+   "tag": "input",
+   "type": "radio",
+   "checked": false
+  },
+  {
+   "kind": "checkbox",
+   "box": [
+    846,
+    151,
+    1002,
+    183
+   ],
+   "label": "Custom checkbox",
+   "alts": [
+    "Large"
+   ],
+   "tag": "input",
+   "type": "checkbox",
+   "checked": false
+  },
+  {
+   "kind": "other",
+   "box": [
+    1016,
+    159,
+    1145,
+    175
+   ],
+   "label": "",
+   "alts": [
+    "Custom checkbox"
+   ],
+   "tag": "input",
+   "type": "range",
+   "checked": false
+  },
+  {
+   "kind": "date_field",
+   "box": [
+    41,
+    202,
+    166,
+    223
+   ],
+   "label": "",
+   "alts": [
+    "Custom checkbox"
+   ],
+   "tag": "input",
+   "type": "date",
+   "checked": false
+  },
+  {
+   "kind": "button",
+   "box": [
+    178,
+    202,
+    450,
+    223
+   ],
+   "label": "",
+   "alts": [
+    "Custom checkbox"
+   ],
+   "tag": "input",
+   "type": "file",
+   "checked": false
+  },
+  {
+   "kind": "text_field",
+   "box": [
+    462,
+    195,
+    644,
+    231
+   ],
+   "label": "Notes",
+   "alts": [
+    "Notes",
+    "Custom checkbox"
+   ],
+   "tag": "textarea",
+   "type": "",
+   "checked": false
+  },
+  {
+   "kind": "button",
+   "box": [
+    656,
+    202,
+    716,
+    223
+   ],
+   "label": "Search",
+   "alts": [
+    "Custom checkbox"
+   ],
+   "tag": "button",
+   "type": "submit",
+   "checked": false
+  },
+  {
+   "kind": "text_field",
+   "box": [
+    41,
+    344,
+    220,
+    365
+   ],
+   "label": "Your name",
+   "alts": [
+    "Your name",
+    "Form (POST)"
+   ],
+   "tag": "input",
+   "type": "text",
+   "checked": false
+  },
+  {
+   "kind": "button",
+   "box": [
+    225,
+    344,
+    294,
+    365
+   ],
+   "label": "Register",
+   "alts": [
+    "Form (POST)"
+   ],
+   "tag": "button",
+   "type": "submit",
+   "checked": false
+  }
+ ]
+}

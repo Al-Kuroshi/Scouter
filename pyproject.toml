@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scout-framework"
+version = "0.1.0"
+description = "Lets any AI agent or program read and complete web forms: DOM discovery, OCR and OpenCV fallback, live browser tools, an OpenRouter LLM driver."
+requires-python = ">=3.10"
+readme = "README.md"
+
+[tool.setuptools.packages.find]
+include = ["scout*", "apps*"]
+
+[tool.setuptools.package-data]
+scout = ["page/js/*.js"]
